@@ -1,4 +1,4 @@
-We will reproduce the output from the top 5 winning solutions and analyze their characteristics here.
+We will reproduce the output from the top 5 winning solutions and analyze their characteristics here. In particular, we will compare the ML workflow and their score distribution across different sites, building types, and meter types.
 
 This is a live wiki which will be updated as we make progress. 
 
@@ -14,3 +14,6 @@ This is a live wiki which will be updated as we make progress.
   * Code is written in different IPython notebooks in bulk. These notebooks are memory hungry, e.g., the lgb.ipynb takes over 28GB of RAM during execution.
   * This solution requires GPUs, 12 GB minimum
   * Started the first notebook lgb.ipynb that preprocesses the data and builds lightgbm models.
+
+## Rank #3 solution - expected execution time is approximately one days
+* 01/22 
