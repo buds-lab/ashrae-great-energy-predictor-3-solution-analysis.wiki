@@ -25,4 +25,4 @@ This is a live wiki which will be updated as we make progress.
 * 01/31 - Successfully reproduced the final submission file. Need to verify the private score
 
 ## Rank #5 solution
-* 01/31 - Successfully reproduced the submission files of all models except one of the public kernels. Need to run the ensemble code and verify the private score.
+* 02/04 - Successfully reproduced the submission files of all models. Need to verify the private score.
