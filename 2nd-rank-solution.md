@@ -1,5 +1,8 @@
 # Reproducing 2nd rank solution
 
+The following is the procedure to reproduce the second-rank solution.
+
+
 ## Directory structure
  - code - all notebooks
  - input - input dataset and leaked dataset
