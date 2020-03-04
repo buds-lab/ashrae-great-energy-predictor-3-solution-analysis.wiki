@@ -13,7 +13,7 @@
    - `submission_simple_data_cleanup.csv` - got from https://www.kaggle.com/purist1024/ashrae-simple-data-cleanup-lb-1-08-no-leaks
    - `submission_half_and_half.csv` - got from https://www.kaggle.com/rohanrao/ashrae-half-and-half
 
-## Configuration 
+## System configuration
 ### Hardware 
 The following specs were used to create the original solution
  - Ubuntu 16.04.5 LTS
