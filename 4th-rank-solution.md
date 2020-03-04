@@ -9,7 +9,7 @@
  - model3 : model #3 notebooks
  - blend_of_model : notebooks for creating the final submission file
 
-## Configuration
+## System configuration
 This solution was originally developed in the Kaggle kernel environment. We have revised it to execute the code in a local machine using the [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image.
 
 ## Reproducing the solution
