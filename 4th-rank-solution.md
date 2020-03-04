@@ -1,5 +1,7 @@
 # Reproducing 4th rank solution
 
+The following is the procedure to reproduce the fourth-rank solution.
+
 ## Directory structure
  - input : input dataset (the original competition dataset)
  - output : output files as created by each notebook in a separate directory
