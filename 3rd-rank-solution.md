@@ -1,5 +1,8 @@
 # Reproducing 3rd rank solution
 
+The following is the procedure to reproduce the third-rank solution.
+
+
 ## Directory structure
  - main - Notebooks for data preprocessing, model development and ensembling
  - Catboost on GPU - Catboost models
