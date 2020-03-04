@@ -4,7 +4,7 @@
  - main - Notebooks for data preprocessing, model development and ensembling
  - Catboost on GPU - Catboost models
 
-## Configuration
+## System configuration
 For all notebooks except catboost:
   - Cloud Computing Services: AWS . 
   - Instance Type: m5a.8xlarge (32 vCPU, 128MB) . 
