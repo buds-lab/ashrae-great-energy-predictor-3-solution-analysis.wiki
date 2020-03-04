@@ -1,4 +1,4 @@
-# Reproducing 3d rank solution
+# Reproducing 3rd rank solution
 
 ## Directory structure
  - main - Notebooks for data preprocessing, model development and ensembling
