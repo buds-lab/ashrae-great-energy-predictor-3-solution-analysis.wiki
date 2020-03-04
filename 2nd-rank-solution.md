@@ -5,7 +5,7 @@
  - input - input dataset and leaked dataset
  - sub - final submission files
 
-## Configuration
+## System configuration
 
 Requirements:
 12 GB GPU (recommended), Python 3
