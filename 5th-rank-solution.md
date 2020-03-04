@@ -1,5 +1,7 @@
 # Reproducing 5th rank solution
 
+The following is the procedure to reproduce the fifth-rank solution.
+
 ## Direcory structure
  - model                     : model binaries used in generating solution
  - output                     : model predictions
