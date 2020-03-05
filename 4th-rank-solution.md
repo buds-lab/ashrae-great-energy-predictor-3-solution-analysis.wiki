@@ -29,11 +29,10 @@ We need to execute the following notebooks sequentially to generate the final ex
    3. `ashrae-baseline-lgbm-predict.ipynb`
    4. `ashrae-eda-2.ipynb`
    5. `ashrae-test-exception-label.ipynb`
-   6. `fork-of-ashrae-eda-exception-label2.ipynb`
-   7. `ashrae-eda-exception-label1.ipynb`
+   6. `ashrae-eda-exception-label1.ipynb`
+   7. `fork-of-ashrae-eda-exception-label2.ipynb`
    8. `ashrae-eda-exception-label5.ipynb`
-   9. `fork-of-ashrae-eda-exception-label2.ipynb`
-   10. `fork-of-ashrae-eda-exception-label5.ipynb`
+   9. `fork-of-ashrae-eda-exception-label5.ipynb`
 
 Note that the `test-lgb-model` was a private dataset shared by the competitor.
 
