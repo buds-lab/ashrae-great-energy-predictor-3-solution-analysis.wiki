@@ -49,7 +49,7 @@ The first model is a 2-folds XGBoost model. We need to execute the following not
   5. `fork-of-as-2kfold-model6-xgb-fr7d12-fold1.ipynb`
   6. `fork-of-as-2kfold-model6-xgb-fr7d12-pred.ipynb`
 
-Note: Set the `tree_method` parameter to `gpu_hist` to use GPU.
+Note: Set the `tree_method` parameter to `gpu_hist` to use GPU. But we haven't tested this because some python libraries failed to work with GPU (e.g. catboost), out of the box.
 
 #### Model #2
 The second model is a 5-folds XGBoost model. We need to execute the following notebooks sequentially to general the prediction file.
