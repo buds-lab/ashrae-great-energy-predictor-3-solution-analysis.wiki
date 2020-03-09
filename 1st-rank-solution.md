@@ -44,6 +44,9 @@ The below command is used to train and save all the models.
 ```
 $ ./train.sh
 ```
+
+This script will execute the python scripts to train three catboost models (one per meter type, primary_use, and site), three lightgbm models (one per meter type, primary_use, and site), and one mlp model for meter type.
+
 Alternatively, trained models can also be downloaded from the [shared google drive](https://drive.google.com/drive/folders/1E0Ua1zoJ8fGppSAnS8_fFviZDoyn_EOG).
 
 
