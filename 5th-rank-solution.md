@@ -62,6 +62,7 @@ To reproduce the solution from scratch we need to execute the following commands
 
   `$ sh predict_code/predict_model.sh`
 
-  3. Ensembling
+### Model ensembling
+Finally, the ensembling of models is done by executing the following python script.
 
   `$ python ./ensemble_code/weighted_average_ensemble.py`
