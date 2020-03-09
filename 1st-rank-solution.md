@@ -1,6 +1,6 @@
 # Reproducing 1st rank solution
 
-The following is the procedure to reproduce the first-rank solution.
+The following is the procedure to reproduce the first-rank solution. A detailed description of the solution can be found in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/124709).
 
 ## Directory structure
   - ashrae - ashrae Python package
