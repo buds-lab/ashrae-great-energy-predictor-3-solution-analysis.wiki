@@ -2,7 +2,6 @@
 
 The following is the procedure to reproduce the second-rank solution.
 
-
 ## Directory structure
  - code - all notebooks
  - input - input dataset and leaked dataset
@@ -25,19 +24,25 @@ Python packages:
 
 ## Reproducing the solution
 
+This solution consists of XGBoost, LightGBM, CatBoost, Feed-Forward Neural Network (FFNN), each trained on a different subset of the training set.
+
 ### Data preparation - leaked data
 
-We need to download the leaked data from https://www.kaggle.com/berserker408/ashare-leakdata, and put into the input/leakdata folder. 
+We need to download the leaked data from https://www.kaggle.com/berserker408/ashare-leakdata, and put it into the `input/leakdata` folder. 
 
 ### Model development
-We need to run the following notebooks sequentially to built models and individual model predictions
- - `lgb.ipynb`
- - `xgb.ipynb`
- - `cb.ipynb`
- - `pubv1.ipynb`
- - `pubv2.ipynb`
- - `pubv3.ipynb`
- - `pubv4.ipynb`
+We need to run the following notebooks sequentially to train the models and to make individual model predictions
+
+ - `lgb.ipynb` - LightGBM model
+ - `xgb.ipynb` - XGBoost model
+ - `cb.ipynb` - CatBoost model
+ - `pubv1.ipynb` - a fork of this [public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08)
+ - `pubv2.ipynb` - a fork of this [public kernel](https://www.kaggle.com/purist1024/ashrae-simple-data-cleanup-lb-1-08-no-leaks)
+ - `pubv3.ipynb` - a fork of this [public kernel](https://www.kaggle.com/ragnar123/another-1-08-lb-no-leak)
+ - `pubv4.ipynb` - python implementation of this [R-based public kernel](https://www.kaggle.com/kailex/ac-dc)
+
+The following FFNN models were training for each site for meter type 0 only.
+
  - `ffnn-site-3.ipynb`
  - `ffnn-site-5.ipynb`
  - `ffnn-site-6.ipynb`
@@ -51,4 +56,6 @@ We need to run the following notebooks sequentially to built models and individu
  - `ffnn-sites-all.ipynb`
 
 ### Ensembling
+Finally, individual model predictions are bagged using the below notebook to get the final submission file.
+
  - `ensemble.ipynb`
