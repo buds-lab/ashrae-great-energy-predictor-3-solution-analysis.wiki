@@ -12,7 +12,7 @@ The following is the procedure to reproduce the fourth-rank solution.
  - blend_of_model : notebooks for creating the final submission file
 
 ## System configuration
-This solution was originally developed in the Kaggle kernel environment. We have made some changes to the solution to make it reproducible in a local machine using the [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image.
+This solution was originally developed in the Kaggle kernel environment. We have made some changes to the solution to make it reproducible in a local machine using the [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image. The detailed instructions for setting up Kaggle Python docker image can be found [[here|Kaggle's-docker-python-setup]].
 
 ## Reproducing the solution
 
