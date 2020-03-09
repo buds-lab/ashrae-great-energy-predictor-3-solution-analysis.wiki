@@ -1,6 +1,6 @@
 # Reproducing 2nd rank solution
 
-The following is the procedure to reproduce the second-rank solution.
+The following is the procedure to reproduce the second-rank solution. A detailed description of the solution can be found in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/123481).
 
 ## Directory structure
  - code - all notebooks
