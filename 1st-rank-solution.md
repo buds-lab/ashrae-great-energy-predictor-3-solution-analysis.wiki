@@ -15,9 +15,9 @@ The following is the procedure to reproduce the first-rank solution.
   - scripts - batch scripts
 
 ## System configuration
- - Kaggle kernel or [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image.
- - Install the local `ashrae` Python package
-    - This package offers some utility and helper functions for this competition. To use this package, we have to add the path of the `ashrae` directory to the `~/.bashrc` file. 
+ - Kaggle kernel or [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image. The detailed instructions for setting up the Kaggle Python docker image can be found [[here|Kaggle's-docker-python-setup]].
+ - Install the local `ashrae` python package
+    - This package offers some utility and helper functions for this competition. To use this package, we have to add `ashrae` directory path to the `~/.bashrc` file. 
 
 ## Reproducing the solution
 
@@ -27,36 +27,34 @@ The following is the procedure to reproduce the first-rank solution.
 
 Alternatively, run this script
 ```
-./init.sh
+$ ./init.sh
 ```
 #### Leak Data
- - Download leak data from https://www.kaggle.com/yamsam/ashrae-leak-data-station/output and move it into 'input' directory.
- - Download leak data (drop missing value version) from https://www.kaggle.com/yamsam/ashrae-leak-data-station-drop-null/output and move it into 'input' directory.
+ - Download leak data from https://www.kaggle.com/yamsam/ashrae-leak-data-station/output and move it into `input` directory.
+ - Download leak data (drop missing value version) from https://www.kaggle.com/yamsam/ashrae-leak-data-station-drop-null/output and move it into `input` directory.
 
 ### Pre-processing 
-Run the following command to make feather format data and pre-processed data into the 'processed' directory. 
+Next, run the `prepare_data.py` script. This will create feather format files and pre-processed datasets into the `processed` directory. 
 
-```python prepare_data.py``` 
+```$ python prepare_data.py``` 
 
 ### Model development and prediction
-#### model training
-The below command is used to train and save the models. 
+#### Model training
+The below command is used to train and save all the models.
 ```
-./train.sh
+$ ./train.sh
 ```
-Trained models can be downloaded from the [shared google drive](https://drive.google.com/drive/folders/1E0Ua1zoJ8fGppSAnS8_fFviZDoyn_EOG).
+Alternatively, trained models can also be downloaded from the [shared google drive](https://drive.google.com/drive/folders/1E0Ua1zoJ8fGppSAnS8_fFviZDoyn_EOG).
 
 
-#### model prediction
-The below command is used to make predictions with the trained models
+#### Model prediction
+The below command is used to make predictions using previous trained models
 ```
-./predict.sh
+$ ./predict.sh
 ```
 
 ### Ensembling
-The below command is used to combines all model predictions into the final submission.
+The below command is used to combines all model predictions into the final submission file.
 ```
-./ensemble.sh
+$ ./ensemble.sh
 ```
-
-
