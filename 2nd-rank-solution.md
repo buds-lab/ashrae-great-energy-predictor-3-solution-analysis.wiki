@@ -9,9 +9,7 @@ The following is the procedure to reproduce the second-rank solution.
 
 ## System configuration
 
-Requirements:
-12 GB GPU (recommended), Python 3
-
+This solution was developed in Python 3 using the following packages. 
 Python packages:
  - `numpy==1.13.1`
  - `pandas==0.19.2`
@@ -21,6 +19,8 @@ Python packages:
  - `xgboost==0.90`
  - `catboost==0.20.1`  
  - `keras==2.2.5`
+
+This solution also uses GPU (only for the `cb.ipynb`) and requires at least 12 GB of GPU memory.
 
 ## Reproducing the solution
 
@@ -35,7 +35,7 @@ We need to run the following notebooks sequentially to train the models and to m
 
  - `lgb.ipynb` - LightGBM model
  - `xgb.ipynb` - XGBoost model
- - `cb.ipynb` - CatBoost model
+ - `cb.ipynb` - CatBoost model. This notebooks uses GPU
  - `pubv1.ipynb` - a fork of this [public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08)
  - `pubv2.ipynb` - a fork of this [public kernel](https://www.kaggle.com/purist1024/ashrae-simple-data-cleanup-lb-1-08-no-leaks)
  - `pubv3.ipynb` - a fork of this [public kernel](https://www.kaggle.com/ragnar123/another-1-08-lb-no-leak)
