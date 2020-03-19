@@ -304,6 +304,7 @@ The final step in this reproduction process is combing the three model predictio
 ```
 This task would take about 25 minutes to complete. This script will create the final submission file named `submission.csv` in the `output` data directory.
 
+In summary, the entire solution would take about 2-3 hours to complete and does not require any manual intervention, after setting up all the required hardware and software.
 
 ## Issues and fixes
 Here is the list of issues and their possible fixes in addition to those mentioned above.
