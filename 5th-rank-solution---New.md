@@ -31,7 +31,7 @@ The competitor had originally used a server with below hardware specifications.
  - DDR4-2666 DIMM ECC REG 32GB x 12 = 384GB
  - Ubuntu 16.04.5 LTS
 
-**Note:** We had made some changes to the original code and used the pre-shared train and test datasets to make this solution reproducible on our desktop computer. This repository has the final modified solution that ran successfully. The list of changes made to this solution is described in the relevant sections below. 
+**Note:** *We had made some changes to the original code and used the pre-shared train and test datasets to make this solution reproducible on our desktop computer. This repository has the final modified solution that ran successfully. The list of changes made to this solution is described in the relevant sections below. Also, it is highly recommended to close all other programs, such as browsers, that are currently running on the system so that the available main memory can be fully utilized by this solution.* 
 
 ### Software
 This solution was originally developed using Python 3.6.8. So we will set up a Python 3 environment with the required software packages before continuing with the next steps. 
