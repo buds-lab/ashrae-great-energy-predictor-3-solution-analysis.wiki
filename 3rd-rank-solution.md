@@ -9,6 +9,8 @@ The following is the procedure to reproduce the third-rank solution. A detailed 
 
 ## System configuration
 
+*What are the specifications of the machine/hardware/AWS node that was used to replicate?*
+
 We need to instantiate two [Amazon EC2 instances](https://aws.amazon.com/ec2/pricing/on-demand/) with the following configurations to reproduce this solution. 
 
 For all notebooks except catboost:
@@ -32,11 +34,20 @@ For Catboost with GPU:
    `$ kaggle competitions download -c ashrae-energy-prediction`
 
 ### Data preprocessing
+
+*How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
 Next, we run the following two notebooks to pre-process the dataset and to prepare the leaked dataset.
   1. `generate_datasets.ipynb`
   2. `generate_leak_data.ipynb` 
 
 ### Model development and prediction
+
+*How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
 
 Next, we need to run the below notebooks sequentially
 
@@ -53,5 +64,10 @@ Next, we need to run the catboost models. Note that we need to run this on the s
 Note: After running the catboost model copy the .csv.gz to the main directory.
 
 ### Ensembling
+
+*How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
 Finally, we need to run the below notebook to ensemble the individual predictions and to create the final submission file.
   1. `level2--ensembling_model.ipynb`
