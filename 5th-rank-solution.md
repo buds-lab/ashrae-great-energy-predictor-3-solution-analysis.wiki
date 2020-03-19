@@ -47,7 +47,9 @@ $ cd ../
 
 ### Data pre-processing
 
-*What are the functions of these files and how long does it take for each to run on the machine specified above?* 
+*What are the functions of these files and exactly how long exactly does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
 
 We need to execute the following python scripts to prepare and preprocess the input dataset.
 ```
@@ -58,7 +60,9 @@ $ python ./preproceeding_code/prepare_data_simplified.py
 
 ### Model development
 
-*What are the python files contained in this shell script, what are their functions, and how long does it take for each to run on the machine specified above?* 
+*What are the python files contained in this shell script, what are their functions, and how long exactly does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* * 
 
 To reproduce the solution from scratch we need to execute the following commands 
 
@@ -72,7 +76,9 @@ To reproduce the solution from scratch we need to execute the following commands
 
 ### Model ensembling
 
-*What are the functions of these files and how long does it take for each to run on the machine specified above?* 
+*What are the functions of these files and how long exactly does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* * 
 
 Finally, the ensembling of models is done by executing the following python script.
 
