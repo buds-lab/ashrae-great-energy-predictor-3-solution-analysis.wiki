@@ -135,7 +135,7 @@ This installation step will take several minutes to complete as it needs to down
 ## Reproducing the solution
 
 ### Setting up input datasets
-We need to set up two datasets before proceeding with the next steps: 1) the original competition dataset, and 2) the external datasets. We use the *Kaggle API**'s command-line interface to download and set up both these datasets. 
+We need to set up two datasets before proceeding with the next steps: 1) the original competition dataset, and 2) the external datasets. We use the *Kaggle API**'s command-line interface to download and set up both of these datasets. 
 
 1. **Downloading the original competition dataset**
 
@@ -191,6 +191,7 @@ Kernel log downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-a
 (py36) $ mv submission.csv submission_half_and_half.csv
 
 After setting up all external data files, the contents of `external_data` should be looking like this
+
 ```
 (py36) $ ls -l
 total 2332604
@@ -218,7 +219,6 @@ Next, we need the clean up the leaked data file `leak.feather` by removing some 
 ```
 $ python ./ensemble_code/leak_data_drop_bad_rows.py
 ```
-
 
 
 
