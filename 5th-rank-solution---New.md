@@ -113,6 +113,7 @@ $ pwd
 
 $ virtualenv --python=/usr/bin/python3.6 py36
 ```
+
 This will take a while to set up and copy the files for the new virtual environment named `py36`. Next, we need to activate it using the `source` command
 
 ```
@@ -137,7 +138,7 @@ This installation step will take several minutes to complete as it needs to down
 ### Setting up input datasets
 We need to set up two datasets before proceeding with the next steps: 1) the original competition dataset, and 2) the external datasets. We use the *Kaggle API**'s command-line interface to download and set up both of these datasets. 
 
-1. **Downloading the original competition dataset**
+1. **Competition dataset**
 
 We execute the following commands sequentially to download and extract the original competition dataset.
 
@@ -160,11 +161,11 @@ total 2549756
 (py36) $ cd ../
 ```
 
-2. **Downloading external datasets**
+2. **External datasets**
 
 Next, we need to download the leaked dataset and the final submission files from two public kernels into the `external_data` directory. Again we use the Kaggle API's command-line interface which is very convenient to download these kernel output files from Kaggle.
 
-We download and store the `leak.feather` from [this kernel](https://www.kaggle.com/yamsam/ashrae-leak-data-station) into the `external_data` directory using below commands.
+We download and store the external `leak.feather` from [this kernel](https://www.kaggle.com/yamsam/ashrae-leak-data-station) into the `external_data` directory using below commands.
 
 ```
 (py36) $ pwd
@@ -189,6 +190,7 @@ Kernel log downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-a
 Output file downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5/external_data/submission.csv
 Kernel log downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5/external_data/ashrae-half-and-half.log 
 (py36) $ mv submission.csv submission_half_and_half.csv
+```
 
 After setting up all external data files, the contents of `external_data` should be looking like this
 
@@ -205,21 +207,40 @@ total 2332604
 ```
 
 ### Data pre-processing
-After setting up all the required input files, the next step is to pre-process the input datasets and store them into the `prepare_data` directory. 
+After setting up all the required input and external data files, the next step is to prepare train and test datasets for the model development process. The pre-processed files will be stored in the `prepare_data` directory. 
 
-We execute the `./preproceeding_code/prepare_data.py` script that reads the raw input dataset and stores the preprocessed data files, `train_fe.ftr` and 'test_fe.ftr', into the `prepare_data` directory. The pre-processing step involves removing outliers, correcting timezones and filling missing values in the weather data file, creating feature variables. 
+#### Data cleaning and feature engineering
+
+The python script named `./preproceeding_code/prepare_data.py` performs data pre-processing and also creates features.
+This involves removing outliers, correcting timezones and filling missing values in the weather data file, and creating feature variables. 
 
 ```
 $ python ./preproceeding_code/prepare_data.py
 ```
-**Note that this step got failed to run on our machine due to insufficient main memory. So we had used the `train_fe.ftr` and 'test_fe.ftr' files as such provided by the competitor in the subsequent steps**
 
-Next, we need the clean up the leaked data file `leak.feather` by removing some bad entries. This is done by executing the below command that stores the revised leaked data file 'leak_data_drop_bad_rows.pkl' into the `prepare_data` directory. This step would take about X minutes to complete.
+This script creates two data files, `train_fe.ftr` and 'test_fe.ftr' in the `prepare_data` directory. 
+
+**Note that this step got failed to complete on our machine due to insufficient main memory. We tried to execute this script on a different computer with 32 GB RAM but still failed with the memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process. TODO: We need to test running this script on a different machine with high memory, 384GB, as recommended by the competitor. The other optional is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr`**
+
+#### Cleaning leaked data
+
+Next, we need to clean up the leaked data file `leak.feather` by removing some bad entries. This is done by executing the below command. 
 
 ```
 $ python ./ensemble_code/leak_data_drop_bad_rows.py
 ```
 
+This script will create the revised leaked data file named 'leak_data_drop_bad_rows.pkl' in the `prepare_data` directory. 
+This step would take about X minutes to complete.
+
+#### Simplified train and test datasets 
+
+Finally, we need to execute the below script that creates a simplified train and test data files, with a minimal set of features, named 'train_fe_simplified.ftr' and 'test_fe_simplified.ftr', in the `prepare_data` directory.
+
+```
+$ python ./preproceeding_code/prepare_data_simplified.py
+```
+This step would take about X minutes to complete. Note that these simplified train and test datasets were never used in the current solution. These files can be possibly used to create simple models with less than 10 features that would perform reasonably good, as per the competitors, but we yet verify this. 
 
 
 ### Model development
