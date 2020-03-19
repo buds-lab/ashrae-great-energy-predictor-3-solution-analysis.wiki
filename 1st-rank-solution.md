@@ -15,6 +15,9 @@ The following is the procedure to reproduce the first-rank solution. A detailed 
   - scripts - batch scripts
 
 ## System configuration
+
+*What are the specifications of the machine/hardware/AWS node that was used to replicate?*
+
  - Kaggle kernel or [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image. The detailed instructions for setting up the Kaggle Python docker image can be found [[here|Kaggle's-docker-python-setup]].
  - Install the local `ashrae` python package
     - This package offers some utility and helper functions for this competition. To use this package, we have to add `ashrae` directory path to the `~/.bashrc` file. 
@@ -24,6 +27,10 @@ The following is the procedure to reproduce the first-rank solution. A detailed 
 ### Data preparation
 #### Competition dataset
  - Download all data from https://www.kaggle.com/c/ashrae-energy-prediction/data and unzip and move all csv files into 'input' directory.
+
+*What are the python files contained in this shell script, what are their functions, and how long does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
 
 Alternatively, run this script
 ```
@@ -36,10 +43,19 @@ $ ./init.sh
 ### Pre-processing 
 Next, run the `prepare_data.py` script. This will create feather format files and pre-processed datasets into the `processed` directory. 
 
+*What are the python files contained in this shell script, what are their functions, and how long does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* * 
+
 ```$ python prepare_data.py``` 
 
 ### Model development and prediction
 #### Model training
+
+*What are the python files contained in this shell script, what are their functions, and how long does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* * 
+
 The below command is used to train and save all the models.
 ```
 $ ./train.sh
@@ -51,12 +67,22 @@ Alternatively, trained models can also be downloaded from the [shared google dri
 
 
 #### Model prediction
+
+*What are the python files contained in this shell script, what are their functions, and how long exactly does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?*  
+
 The below command is used to make predictions using previous trained models
 ```
 $ ./predict.sh
 ```
 
 ### Ensembling
+
+*What are the python files contained in this shell script, what are their functions, and how long exactly does it take for each to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully? *
+
 The below command is used to combines all model predictions into the final submission file.
 ```
 $ ./ensemble.sh
