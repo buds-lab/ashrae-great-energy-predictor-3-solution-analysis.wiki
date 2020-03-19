@@ -16,6 +16,9 @@ The following is the procedure to reproduce the fifth-rank solution. A detailed 
    - `submission_half_and_half.csv` - downloaded from https://www.kaggle.com/rohanrao/ashrae-half-and-half
 
 ## System configuration
+
+*What are the specifications of the machine/hardware/AWS node that was used to replicate?*
+
 ### Hardware 
 The original solution was developed on a server with the following hardware configuration.
  - Ubuntu 16.04.5 LTS
@@ -44,6 +47,8 @@ $ cd ../
 
 ### Data pre-processing
 
+*What are the functions of these files and how long does it take for each to run on the machine specified above?* 
+
 We need to execute the following python scripts to prepare and preprocess the input dataset.
 ```
 $ python ./preproceeding_code/prepare_data.py
@@ -52,6 +57,9 @@ $ python ./preproceeding_code/prepare_data_simplified.py
 ```
 
 ### Model development
+
+*What are the python files contained in this shell script, what are their functions, and how long does it take for each to run on the machine specified above?* 
+
 To reproduce the solution from scratch we need to execute the following commands 
 
   1. Model training
@@ -63,6 +71,9 @@ To reproduce the solution from scratch we need to execute the following commands
   `$ sh predict_code/predict_model.sh`
 
 ### Model ensembling
+
+*What are the functions of these files and how long does it take for each to run on the machine specified above?* 
+
 Finally, the ensembling of models is done by executing the following python script.
 
   `$ python ./ensemble_code/weighted_average_ensemble.py`
