@@ -239,8 +239,6 @@ This script will create two data files, `train_fe.ftr` and 'test_fe.ftr' in the 
 
 **Note**: *This step got failed to complete on our machine due to insufficient main memory. We also tried to execute this script on a different computer with 32 GB RAM but still failed with memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process.* 
 
-*TODO: We need to run this script on a different machine with sufficient memory, 384GB, as recommended by the competitor. The other option is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr` and try executing the code.*
-
 2. **Cleaning leaked data**
 
 Next, we also need to clean up the leaked data file `leak.feather` by removing some bad entries. This is done by executing the below command. 
@@ -293,7 +291,7 @@ The next step is predicting the final model output using the trained models. The
 (py36) $ python ./predict_code/predict_model.py 1 1.0 train_fe.ftr test_fe.ftr`
 (py36) $ python ./predict_code/predict_model.py 1 1.5 train_fe.ftr test_fe.ftr`
 ```
-The entire model prediction steps would take about 50 minutes to complete. This script will create three output files, named `use_train_fe_seed1_leave31_lr005_tree500_mul05.csv`, `use_train_fe_seed1_leave31_lr005_tree500_mul10.csv`, and `use_train_fe_seed1_leave31_lr005_tree500_mul15.csv` in the `output` data directory. 
+Each model prediction step would take about 15-20 minutes with a total of 60 minutes to complete all predictions. These scripts will create three output files, named `use_train_fe_seed1_leave31_lr005_tree500_mul05.csv`, `use_train_fe_seed1_leave31_lr005_tree500_mul10.csv`, and `use_train_fe_seed1_leave31_lr005_tree500_mul15.csv` respectively, with in the `output` data directory.
 
 **Note:** *There is a shell script file named `./predict_code/predict_model.sh` which can be used to invoke all three predictions. But this script got failed with `Permission denied` error even after running this script with elevated rights, using `sudo`. We don't know how to fix this so ran python scripts directly from command-line.*
 
