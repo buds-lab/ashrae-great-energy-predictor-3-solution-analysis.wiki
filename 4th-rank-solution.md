@@ -12,6 +12,9 @@ The following is the procedure to reproduce the fourth-rank solution.
  - blend_of_model : notebooks for creating the final submission file
 
 ## System configuration
+
+*What are the specifications of the machine/hardware/AWS node that was used to replicate?*
+
 This solution was originally developed in the Kaggle kernel environment. We have made some changes to the solution to make it reproducible in a local machine using the [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image. The detailed instructions for setting up Kaggle Python docker image can be found [[here|Kaggle's-docker-python-setup]].
 
 ## Reproducing the solution
@@ -22,6 +25,11 @@ This solution involves three steps:
 3. Blend of models.
 
 ### Generating exception labels
+
+* How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
 We need to execute the following notebooks sequentially to generate the final exception label file `train_exception.pkl` which is required by other notebooks. 
 
    1. `ashrae-data-minification.ipynb` - this notebook reads the original competition dataset files, minimizes the memory usage, and saves them as `.pkl` files.
@@ -45,6 +53,11 @@ Note that the `test-lgb-model` was a private dataset shared by the competitor.
 There are three models involved in this solution. They are implemented independently and their predictions are combined to make the final submission file.
 
 #### Model #1
+
+* How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
 The first model is a 2-folds XGBoost model. We need to execute the following notebooks sequentially to general the prediction file.
 
   1. `as-data-minification.ipynb` -this notebook reads the original competition dataset files, minimizes the memory usage, and saves them as `.pkl` files.
@@ -57,6 +70,10 @@ The first model is a 2-folds XGBoost model. We need to execute the following not
 Note: Set the `tree_method` parameter to `gpu_hist` to use GPU. But we haven't tested this because some python libraries failed to work with GPU (e.g. catboost), out of the box.
 
 #### Model #2
+
+* How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
 The second model is a 5-folds XGBoost model for meter 0. We need to execute the following notebooks sequentially to general the prediction file.
 
   1. `ashrae-feather-format-for-fast-loading` - prepare feather format datasets for faster loading
@@ -71,10 +88,19 @@ The second model is a 5-folds XGBoost model for meter 0. We need to execute the 
   10. `as-meter2-no-1099-xgb-meter3.ipynb` - training an xgb model and makes predictions for meter 3
   11. `as-meter2-no-1099-xgb.ipynb` - combines all predictions into a single prediction file for model #2
 
-#### Model #2
+#### Model #3
+
+* How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
 The third model is a public kernel. We need to execute the below notebook to general the prediction file.
   1. `ashrae-kfold-lightgbm-without-leak-1-08.ipynb` - this is a fork of [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08) that uses k-fold lightgbm model without using the leaked dataset
 
 ### Blend of models
+
+* How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
 The individual prediction files from the above three models are combined to generate the final submission file. We need to execute the following notebook to generate the final submission file.
   1. `as-leakage-replace-new.ipynb`
