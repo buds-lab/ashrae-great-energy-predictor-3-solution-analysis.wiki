@@ -9,6 +9,8 @@ The following is the procedure to reproduce the second-rank solution. A detailed
 
 ## System configuration
 
+*What are the specifications of the machine/hardware/AWS node that was used to replicate?*
+
 This solution was developed in Python 3 using the following packages. 
 Python packages:
  - `numpy==1.13.1`
@@ -33,6 +35,10 @@ We need to download the leaked data from https://www.kaggle.com/berserker408/ash
 ### Model development
 We need to run the following notebooks sequentially to train the models and to make individual model predictions
 
+*How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
  - `lgb.ipynb` - LightGBM model
  - `xgb.ipynb` - XGBoost model
  - `cb.ipynb` - CatBoost model. This notebooks uses GPU
@@ -56,6 +62,11 @@ The following FFNN models were training for each site for meter type 0 only.
  - `ffnn-sites-all.ipynb`
 
 ### Ensembling
+
+*How long does it take for each of these notebooks to run on the machine specified above?* 
+*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
+*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+
 Finally, individual model predictions are bagged using the below notebook to get the final submission file.
 
  - `ensemble.ipynb`
