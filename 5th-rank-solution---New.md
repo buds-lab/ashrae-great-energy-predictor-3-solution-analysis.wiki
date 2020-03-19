@@ -1,9 +1,9 @@
 # Reproducing 5th ranked solution
 
-The 5th ranked solution's public leaderboard score was 0.940 (rank 23) and achieved a private score of 1.237. The technical details of this solution can be found on [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086). This post will focus on the steps to reproduce this solution from scratch. 
+The 5th ranked solution achieved a score of 0.940 (rank 23) in the public leaderboard and 1.237 in the private leaderboard of this competition. The technical details of this solution can be found on [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086). In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch. 
 
 ## Directory structure
-We will start by outlining the directory structure of this solution. This solution consists of the following list of directories to store different data and code files. 
+This solution consists of the following list of directories and files to store the data and model files. 
 
  - `model` - trained model binary files
  - `output` - model predictions and the final submission file
@@ -13,9 +13,11 @@ We will start by outlining the directory structure of this solution. This soluti
  - `preproceeding_code` - code to pre-process the data
  - `prepare_data` - pre-processed data files
  - `external_data` - external files required by this solution such as leak data
+ - `requirements.txt` - python package dependencies
+ - `SETTINGS.json` - a json configuration file 
 
 ## System configuration and setup
-The following are the required hardware and software and their configurations to reproduce this solution. 
+The following are the hardware and software specifications to reproduce this solution. 
 
 ### Hardware 
 
@@ -29,17 +31,17 @@ Note that the original solution was developed on a server with the following har
  - DDR4-2666 DIMM ECC REG 32GB x 12 = 384GB
  - Ubuntu 16.04.5 LTS
 
-**We have made some changes to optimize the code and used the pre-shared datasets to make this solution reproducible on our desktop computer**. 
+**We have made some changes to optimize the code and used the pre-shared datasets to make this solution reproducible on our desktop computer with limited main memory**. 
 
 ### Software
-This solution was originally developed using Python 3.6.8. So we will set up a Python 3 environment with the required software packages before continuing with the reproduction steps. 
+This solution was originally developed using Python 3.6.8. So we will set up a Python 3 environment with the required software packages before continuing with the next steps. 
 
 **Prerequisites**: We assume that `Python 3`, `pip3` package manager, and `Git` were already installed on the system. If not already installed, we have to install them by following the steps given in the below links.
  - [How to Install Python 3 on CentOS 7](https://linuxize.com/post/how-to-install-python-3-on-centos-7/)
  - [How to Install Pip on CentOS 7](https://linuxize.com/post/how-to-install-pip-on-centos-7/)
  - [Installing Git on CentOS 7](https://linuxize.com/post/how-to-install-git-on-centos-7/)
 
-After the installation, let's verify the python and pip versions.
+Let's check the version of `python` and `pip3`.
 
 ```
 $ python3.6 --version
@@ -52,18 +54,18 @@ pip 19.0.3 from /usr/local/lib/python3.6/site-packages/ip (python 3.6)
 ```
 
 #### 1. Download the solution
-We need to check out the solution from GitHub using the git command and get into solution #5 code directory.
+We will start by checkout the code from GitHub using the `git` command and explore the contents of 5th ranked solution directory.
 
 ```
 $ pwd
 /home/redhat
 $ git clone git://github.com/buds-lab/ashrae-great-energy-predictor-3-solution-analysis.git
-$ cd ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
 ```
 
 The contents of `rank-5` directory should be looking like this.
 
 ```
+$ cd ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
 $ pwd
 /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
 $ ls -l
@@ -84,20 +86,22 @@ drwxrwxr-x 2 redhat redhat   4096 Mar 19 14:23 train_code
 #### 2. Installing Kaggle API
 The [Kaggle API](https://github.com/Kaggle/kaggle-api) is a python package that enables accessing competition datasets using a command-line interface. This is required for us to download the original competition dataset and the output files from third-party kernels. 
 
+We install the Kaggle API using `pip3`
+
 ```
 $ pip3 install kaggle
 ```
 
-Let's also make sure it works and verify the version
+Let's make sure it works properly and also verify the version
 ```
 $ kaggle --version
 Kaggle API 1.5.6
 ```
-After the installation, we also need to set up the API credentials to use it. The details can be found [here](https://github.com/Kaggle/kaggle-api).
+After the installation, we also need to set up the API credentials before using it. You need to have a Kaggle account and the details can be found [here](https://github.com/Kaggle/kaggle-api).
 
 #### 2. Setting up a python virtual environment.
 
-Let's start by setting up a python virtual environment. This is required to keep all python packages required for this solution within an isolated environment so that our changes will not affect the existing setup and also to avoid version conflicts. 
+Next, we need to set up a python virtual environment. This is required to keep all python packages within an isolated environment so that our changes will not affect the existing python setup in the system and also to avoid version conflicts. 
 
 We install the `virtualenv` package using `pip3`
 
@@ -114,7 +118,7 @@ $ pwd
 $ virtualenv --python=/usr/bin/python3.6 py36
 ```
 
-This will take a while to set up and copy the files for the new virtual environment named `py36`. Next, we need to activate it using the `source` command
+This will take a while to set up and copy the python libraries to the new virtual environment named `py36`. Next, we need to activate this environment using the `source` command as below.
 
 ```
 $ source py36/bin/activate
@@ -124,23 +128,35 @@ Python 3.6.8
 ```
 
 #### 3. Installing the required python packages
-The list of packages required to reproduce this solution is given in a separate `requirements.txt` file. We need to install all of them within the newly created virtual environment. Note that we have removed some of the unnecessary packages from the original requirements.txt provided by the competitor. 
+The list of packages required to reproduce this solution is given in a separate `requirements.txt` file. 
 
-We use `pip3` to install all the dependencies listed in the `requirements.txt`
+We use `pip3` to install all dependencies listed in the `requirements.txt`
 
 ```
 (py36) $ pip3 install -r requirements.txt
 ```
-This installation step will take several minutes to complete as it needs to download and install over 100 python packages into the newly created virtual environment.
+This installation step will take several minutes to complete as it needs to download and install over 100 python packages into the newly created virtual environment. Note that we have removed some of the unnecessary packages from the original `requirements.txt` provided by the competitor. 
+
 
 ## Reproducing the solution
 
-### Setting up input datasets
+The reproduction of this solution involves four steps.
+ - Setting up the input datasets
+ - Data pre-processing and feature engineering
+ - Model training and prediction
+ - Ensembling  
+
+We explain these steps and the required commands in detail below. 
+
+### Setting up the input datasets
+
 We need to set up two datasets before proceeding with the next steps: 1) the original competition dataset, and 2) the external datasets. We use the *Kaggle API**'s command-line interface to download and set up both of these datasets. 
 
 1. **Competition dataset**
 
-We execute the following commands sequentially to download and extract the original competition dataset.
+This is the [original dataset provided by the Kaggle](https://www.kaggle.com/c/ashrae-energy-prediction/data). It consists of train, test, weather, building metadata, and a sample submission file.
+
+We execute the following commands sequentially to download and extract the original competition dataset into the `input` data directory.
 
 ```
 (py36) $ pwd
@@ -163,9 +179,10 @@ total 2549756
 
 2. **External datasets**
 
-Next, we need to download the leaked dataset and the final submission files from two public kernels into the `external_data` directory. Again we use the Kaggle API's command-line interface which is very convenient to download these kernel output files from Kaggle.
+In addition to the original competition dataset, there are three external datasets used in this solution -- leaked dataset and the final submission files from two public Kaggle kernels. We need to download and save these files into the 
+`external_data` directory. Once again we use the Kaggle API's command-line interface which is very convenient to download the output files from Kaggle kernels.
 
-We download and store the external `leak.feather` from [this kernel](https://www.kaggle.com/yamsam/ashrae-leak-data-station) into the `external_data` directory using below commands.
+We download and store the leaked data file named `leak.feather` from [this kernel](https://www.kaggle.com/yamsam/ashrae-leak-data-station) into the `external_data` directory using below commands.
 
 ```
 (py36) $ pwd
@@ -177,7 +194,7 @@ Output file downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-
 Kernel log downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5/external_data/ashrae-leak-data-station.log 
 ```
 
-Next, we download the submission files from two public kernels ([this](https://www.kaggle.com/purist1024/ashrae-simple-data-cleanup-lb-1-08-no-leaks) and [this](https://www.kaggle.com/rohanrao/ashrae-half-and-half)) and store them into the `external_data` directory using the below commands.
+Next, we download the final submission files from two public kernels ([this](https://www.kaggle.com/purist1024/ashrae-simple-data-cleanup-lb-1-08-no-leaks) and [this](https://www.kaggle.com/rohanrao/ashrae-half-and-half)) and store them into the `external_data` directory using below commands.
 
 ```
 (py36) $ kaggle kernels output purist1024/ashrae-simple-data-cleanup-lb-1-08-no-leaks
@@ -192,7 +209,7 @@ Kernel log downloaded to /home/redhat/ashrae-great-energy-predictor-3-solution-a
 (py36) $ mv submission.csv submission_half_and_half.csv
 ```
 
-After setting up all external data files, the contents of `external_data` should be looking like this
+After setting up all external datasets, the contents of `external_data` should be looking like this
 
 ```
 (py36) $ ls -l
@@ -206,25 +223,24 @@ total 2332604
 -rw-rw-r-- 1 redhat redhat  713725080 Mar 19 16:07 submission_simple_data_cleanup.csv
 ```
 
-### Data pre-processing
-After setting up all the required input and external data files, the next step is to prepare train and test datasets for the model development process. The pre-processed files will be stored in the `prepare_data` directory. 
+### Data pre-processing and feature engineering
+
+After setting up all input datasets, the next step is to preprocess the input files and to extract the features from them. The preprocessed files will be stored in the `prepare_data` directory. 
 
 #### Data cleaning and feature engineering
 
-The python script named `./preproceeding_code/prepare_data.py` performs data pre-processing and also creates features.
-This involves removing outliers, correcting timezones and filling missing values in the weather data file, and creating feature variables. 
+The python script named `./preproceeding_code/prepare_data.py` performs data preprocessing and creates features. This involves removing outliers, correcting timezones and filling missing values in the weather data file, and the creation of input features both in the train and test datasets. 
 
 ```
 $ python ./preproceeding_code/prepare_data.py
 ```
-
-This script creates two data files, `train_fe.ftr` and 'test_fe.ftr' in the `prepare_data` directory. 
+This script will create two data files, `train_fe.ftr` and 'test_fe.ftr' in the `prepare_data` directory. 
 
 **Note that this step got failed to complete on our machine due to insufficient main memory. We tried to execute this script on a different computer with 32 GB RAM but still failed with the memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process. TODO: We need to test running this script on a different machine with high memory, 384GB, as recommended by the competitor. The other optional is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr`**
 
 #### Cleaning leaked data
 
-Next, we need to clean up the leaked data file `leak.feather` by removing some bad entries. This is done by executing the below command. 
+Next, we also need to clean up the leaked data file `leak.feather` by removing some bad entries. This is done by executing the below command. 
 
 ```
 $ python ./ensemble_code/leak_data_drop_bad_rows.py
@@ -235,12 +251,13 @@ This step would take about X minutes to complete.
 
 #### Simplified train and test datasets 
 
-Finally, we need to execute the below script that creates a simplified train and test data files, with a minimal set of features, named 'train_fe_simplified.ftr' and 'test_fe_simplified.ftr', in the `prepare_data` directory.
+Finally, we need to execute the below script that creates a simplified version, a minimal set of important features, of the train and test data files, named 'train_fe_simplified.ftr' and 'test_fe_simplified.ftr', in the `prepare_data` directory.
 
 ```
 $ python ./preproceeding_code/prepare_data_simplified.py
 ```
-This step would take about X minutes to complete. Note that these simplified train and test datasets were never used in the current solution. These files can be possibly used to create simple models with less than 10 features that would perform reasonably good, as per the competitors, but we yet verify this. 
+
+This step would take about X minutes to complete. Note that these simplified train and test datasets were never used in the model development step. As per the competitor, these files can possibly be used to create simple models, with less than 10 features, that would perform reasonably good. But we haven't yet verified this. 
 
 
 ### Model development
