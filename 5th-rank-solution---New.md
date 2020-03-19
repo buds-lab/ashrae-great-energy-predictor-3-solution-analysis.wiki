@@ -1,9 +1,9 @@
 # Reproducing 5th ranked solution
 
-The 5th ranked solution achieved a score of 0.940 (rank 23) in the public leaderboard and 1.237 in the private leaderboard of this competition. The technical details of this solution can be found on [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086). In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch. 
+The 5th ranked solution achieved a score of 0.940 (rank 23) in the public leaderboard and 1.237 in the private leaderboard. The technical detail of this solution has been summarized by the competitor in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086). In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch. 
 
 ## Directory structure
-This solution consists of the following list of directories and files to store the data and model files. 
+This solution consists of the following list of directories and files. 
 
  - `model` - trained model binary files
  - `output` - model predictions and the final submission file
@@ -17,31 +17,31 @@ This solution consists of the following list of directories and files to store t
  - `SETTINGS.json` - a json configuration file 
 
 ## System configuration and setup
-The following are the hardware and software specifications to reproduce this solution. 
+The following are the hardware and software specifications of the system on which this solution was reproduced from scratch. 
 
 ### Hardware 
 
-The solution was reproduced on a desktop computer with below hardware configurations.
+The hardware specifications of the system are:
  - HP EliteDesk (CentOS Linux 7)
  - Intel Core i7-4790 CPU @ 3.60GHz x 8
  - 16 GB RAM and 16 GB Swap memory
 
-Note that the original solution was developed on a server with the following hardware configurations.
+The competitor had originally used a server with below hardware specifications.
  - Intel Xeon Gold 6126 @ 2.60GHz x2(12Core/24Thread, Skylake)
  - DDR4-2666 DIMM ECC REG 32GB x 12 = 384GB
  - Ubuntu 16.04.5 LTS
 
-**We have made some changes to optimize the code and used the pre-shared datasets to make this solution reproducible on our desktop computer with limited main memory**. 
+**Note:** We had made some changes to the original code and used the pre-shared train and test datasets to make this solution reproducible on our desktop computer. This repository has the final modified solution that ran successfully. The list of changes made to this solution is described in the relevant sections below. 
 
 ### Software
 This solution was originally developed using Python 3.6.8. So we will set up a Python 3 environment with the required software packages before continuing with the next steps. 
 
-**Prerequisites**: We assume that `Python 3`, `pip3` package manager, and `Git` were already installed on the system. If not already installed, we have to install them by following the steps given in the below links.
+**Prerequisites**: We assume that `Python 3`, `pip3` package manager, and `Git` were already installed on the system. If not already installed, one can install them by referring the below links.
  - [How to Install Python 3 on CentOS 7](https://linuxize.com/post/how-to-install-python-3-on-centos-7/)
  - [How to Install Pip on CentOS 7](https://linuxize.com/post/how-to-install-pip-on-centos-7/)
  - [Installing Git on CentOS 7](https://linuxize.com/post/how-to-install-git-on-centos-7/)
 
-Let's check the version of `python` and `pip3`.
+We will start by checking the version of `python` and `pip3`.
 
 ```
 $ python3.6 --version
@@ -54,7 +54,8 @@ pip 19.0.3 from /usr/local/lib/python3.6/site-packages/ip (python 3.6)
 ```
 
 #### 1. Download the solution
-We will start by checkout the code from GitHub using the `git` command and explore the contents of 5th ranked solution directory.
+
+Next, we check out the solution code from GitHub using the `git` command and see the contents.
 
 ```
 $ pwd
@@ -98,7 +99,7 @@ Kaggle API 1.5.6
 ```
 After the installation, we also need to set up the API credentials before using it. You need to have a Kaggle account and the details can be found [here](https://github.com/Kaggle/kaggle-api).
 
-#### 2. Setting up a python virtual environment.
+#### 3. Setting up a python virtual environment.
 
 Next, we need to set up a python virtual environment. This is required to keep all python packages within an isolated environment so that our changes will not affect the existing python setup in the system and also to avoid version conflicts. 
 
@@ -126,7 +127,7 @@ $ source py36/bin/activate
 Python 3.6.8
 ```
 
-#### 3. Installing the required python packages
+#### 4. Installing the required python packages
 The list of packages required to reproduce this solution is given in a separate `requirements.txt` file. 
 
 We use `pip3` to install all dependencies listed in the `requirements.txt`
@@ -139,7 +140,7 @@ This installation step will take several minutes to complete as it needs to down
 
 ## Reproducing the solution
 
-The reproduction of this solution involves four steps.
+The reproduction of this solution involves four steps:
  - Setting up the input datasets
  - Data pre-processing and feature engineering
  - Model training and prediction
@@ -236,7 +237,9 @@ The python script named `./preproceeding_code/prepare_data.py` performs data pre
 ```
 This script will create two data files, `train_fe.ftr` and 'test_fe.ftr' in the `prepare_data` directory. 
 
-**Note that this step got failed to complete on our machine due to insufficient main memory. We also tried to execute this script on a different computer with 32 GB RAM but still failed with memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process. TODO: We need to run this script on a different machine with huge memory, 384GB, as recommended by the competitor. The other option is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr`**
+**Note**: *This step got failed to complete on our machine due to insufficient main memory. We also tried to execute this script on a different computer with 32 GB RAM but still failed with memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process.* 
+
+*TODO: We need to run this script on a different machine with sufficient memory, 384GB, as recommended by the competitor. The other option is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr` and try executing the code.*
 
 2. **Cleaning leaked data**
 
@@ -278,7 +281,7 @@ This shell script, in turn, executes the python script as `train_code/train_mode
 
 This model training process would take about 30 minutes to complete. It creates two sets of model binary files, named `model_all_use_train_fe_seed1_leave31_lr005_tree500.pkl` and `model_use_train_fe_seed1_leave31_lr005_tree500.pkl` in the `model` directory. 
 
-**Note that the python script failed to execute on our machine due to insufficient memory issue. We removed unnecessary code and intermediate data objects and made it work on our machine with 16 GB RAM. The code in this repository is the modified one that successfully trained all models.**
+**Note:** *This python script failed to execute on our machine due to insufficient memory issue. We removed unnecessary code and intermediate data objects and made it work on our machine with 16 GB RAM. The code in this repository is the modified one that successfully trained all models.*
 
 2. **Model prediction**
 
@@ -292,8 +295,7 @@ The next step is predicting the final model output using the trained models. The
 ```
 The entire model prediction steps would take about 50 minutes to complete. This script will create three output files, named `use_train_fe_seed1_leave31_lr005_tree500_mul05.csv`, `use_train_fe_seed1_leave31_lr005_tree500_mul10.csv`, and `use_train_fe_seed1_leave31_lr005_tree500_mul15.csv` in the `output` data directory. 
 
-**Note that there is a shell script file named `./predict_code/predict_model.sh` which can be used to invoke all three predictions. But this script got failed with `Permission denied` error even after running this script with elevated rights, using `sudo`.**
-**
+**Note:** *There is a shell script file named `./predict_code/predict_model.sh` which can be used to invoke all three predictions. But this script got failed with `Permission denied` error even after running this script with elevated rights, using `sudo`. We don't know how to fix this so ran python scripts directly from command-line.*
 
 ### Model ensembling
 
@@ -305,5 +307,11 @@ The final step in this reproduction process is combing the three model predictio
 This task would take about 25 minutes to complete. This script will create the final submission file named `submission.csv` in the `output` data directory.
 
 
-## Issues and solutions
-TODO:
+## Issues and fixes
+Here is the list of issues and their possible fixes in addition to those mentioned above.
+
+1. *ModuleNotFoundError: No module named `tkinter`*
+This error will arise when `matplotlib` was imported to the code and when we run the code on the command line. As no visualization is required, we can comment out the lines that imported `matplotlib`.
+
+2. *MemoryError: Unable to allocate the array with shape (17, 24755760)* while running `./predict_code/predict_model.py`
+This is clearly an insufficient memory error as we attempt to execute the script on a low-memory machine. This error came several times and we attempted to fix it by closing all other running programs in the system so that the maximum memory will be available for this script to execute. At one extreme instance, we rebooted the machine in command-line mode only so that whole 16GB is available to this script. 
