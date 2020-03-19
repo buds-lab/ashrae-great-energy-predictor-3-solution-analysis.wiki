@@ -24,7 +24,7 @@ The following are the hardware and software specifications to reproduce this sol
 The solution was reproduced on a desktop computer with below hardware configurations.
  - HP EliteDesk (CentOS Linux 7)
  - Intel Core i7-4790 CPU @ 3.60GHz x 8
- - 16GB RAM
+ - 16 GB RAM and 16 GB Swap memory
 
 Note that the original solution was developed on a server with the following hardware configurations.
  - Intel Xeon Gold 6126 @ 2.60GHz x2(12Core/24Thread, Skylake)
@@ -76,7 +76,6 @@ drwxrwxr-x 2 redhat redhat   4096 Mar 19 14:23 ensemble_code
 -rw-rw-r-- 1 redhat redhat 106078 Mar 19 14:23 ModelSummary.docx
 drwxrwxr-x 2 redhat redhat   4096 Mar 19 14:23 predict_code
 drwxrwxr-x 2 redhat redhat   4096 Mar 19 14:23 preproceeding_code
-drwxrwxr-x 8 redhat redhat   4096 Mar 19 15:05 py36
 -rw-rw-r-- 1 redhat redhat   3165 Mar 19 14:23 readme.md
 -rw-rw-r-- 1 redhat redhat   2403 Mar 19 14:23 requirements.txt
 -rw-rw-r-- 1 redhat redhat    206 Mar 19 14:23 SETTINGS.json
@@ -227,51 +226,84 @@ total 2332604
 
 After setting up all input datasets, the next step is to preprocess the input files and to extract the features from them. The preprocessed files will be stored in the `prepare_data` directory. 
 
-#### Data cleaning and feature engineering
+1. **Data cleaning and feature engineering**
 
-The python script named `./preproceeding_code/prepare_data.py` performs data preprocessing and creates features. This involves removing outliers, correcting timezones and filling missing values in the weather data file, and the creation of input features both in the train and test datasets. 
+The python script named `./preproceeding_code/prepare_data.py` performs data preprocessing and creates features. This involves removing outliers, correcting timezones and filling missing values in the weather data file, and the creation of feature variables both in train and test datasets. The technical details about these features can be found in the [competitor's original post in the Kaggle discussion board](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086).
 
 ```
-$ python ./preproceeding_code/prepare_data.py
+(py36) $ mkdir prepare_data 
+(py36) $ python ./preproceeding_code/prepare_data.py
 ```
 This script will create two data files, `train_fe.ftr` and 'test_fe.ftr' in the `prepare_data` directory. 
 
-**Note that this step got failed to complete on our machine due to insufficient main memory. We tried to execute this script on a different computer with 32 GB RAM but still failed with the memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process. TODO: We need to test running this script on a different machine with high memory, 384GB, as recommended by the competitor. The other optional is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr`**
+**Note that this step got failed to complete on our machine due to insufficient main memory. We also tried to execute this script on a different computer with 32 GB RAM but still failed with memory issues. So we had used the `train_fe.ftr` and 'test_fe.ftr' files provided by the competitor to continue the reproduction process. TODO: We need to run this script on a different machine with huge memory, 384GB, as recommended by the competitor. The other option is possibly splitting this script into two, one for creating `train_fe.ftr` and another for `test_fe.ftr`**
 
-#### Cleaning leaked data
+2. **Cleaning leaked data**
 
 Next, we also need to clean up the leaked data file `leak.feather` by removing some bad entries. This is done by executing the below command. 
 
 ```
-$ python ./ensemble_code/leak_data_drop_bad_rows.py
+(py36) $ python ./ensemble_code/leak_data_drop_bad_rows.py
 ```
 
 This script will create the revised leaked data file named 'leak_data_drop_bad_rows.pkl' in the `prepare_data` directory. 
-This step would take about X minutes to complete.
+This step would take about 3 minutes to complete.
 
-#### Simplified train and test datasets 
+3. **Creation of simplified train and test datasets**
 
-Finally, we need to execute the below script that creates a simplified version, a minimal set of important features, of the train and test data files, named 'train_fe_simplified.ftr' and 'test_fe_simplified.ftr', in the `prepare_data` directory.
+Finally, we need to execute the below script that creates a simplified version, a minimal set of important features, of the train and test datasets, named 'train_fe_simplified.ftr' and 'test_fe_simplified.ftr', in the `prepare_data` directory.
 
 ```
-$ python ./preproceeding_code/prepare_data_simplified.py
+(py36) $ python ./preproceeding_code/prepare_data_simplified.py
 ```
 
-This step would take about X minutes to complete. Note that these simplified train and test datasets were never used in the model development step. As per the competitor, these files can possibly be used to create simple models, with less than 10 features, that would perform reasonably good. But we haven't yet verified this. 
+This step would take about 3 minutes to complete. Note that these simplified train and test datasets were never used in the model development step. As per the competitor, these files can possibly be used to create simple models, with less than 10 features, that would perform reasonably good. But we haven't yet verified this. 
 
 
 ### Model development
-To reproduce the solution from scratch we need to execute the following commands 
+The model development step involves model training and model prediction.
 
-  1. Model training
+1. **Model training**
 
-  `$ sh ./train_code/train_model.sh`
+This solution trains two sets of models, one using a partial training dataset to identify the model parameters (num boosting rounds) and another one using the whole training set. Each set consists of four models one per meter type. Again, the technical details about these models can be found in the [competitor's original post in the Kaggle discussion board](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086).
 
-  2. Model prediction 
+The shell script named `./train_code/train_model.sh` trains all models. We execute this script using the command below. 
 
-  `$ sh predict_code/predict_model.sh`
+```
+(py36) $ mkdir model
+(py36) $ sh train_code/train_model.sh
+```
+
+This shell script, in turn, executes the python script as `train_code/train_model.py 1` where the argument value 1 is the random seed value. 
+
+This model training process would take about 30 minutes to complete. It creates two sets of model binary files, named `model_all_use_train_fe_seed1_leave31_lr005_tree500.pkl` and `model_use_train_fe_seed1_leave31_lr005_tree500.pkl` in the `model` directory. 
+
+**Note that the python script failed to execute on our machine due to insufficient memory issue. We removed unnecessary code and intermediate data objects and made it work on our machine with 16 GB RAM. The code in this repository is the modified one that successfully trained all models.**
+
+2. **Model prediction**
+
+The next step is predicting the final model output using the trained models. The python script named `./predict_code/predict_model.py` makes the final predictions. We need to run this script with different parameters as below.
+
+```
+(py36) $ mkdir output
+(py36) $ python ./predict_code/predict_model.py 1 0.5 train_fe.ftr test_fe.ftr`
+(py36) $ python ./predict_code/predict_model.py 1 1.0 train_fe.ftr test_fe.ftr`
+(py36) $ python ./predict_code/predict_model.py 1 1.5 train_fe.ftr test_fe.ftr`
+```
+The entire model prediction steps would take about 50 minutes to complete. This script will create three output files, named `use_train_fe_seed1_leave31_lr005_tree500_mul05.csv`, `use_train_fe_seed1_leave31_lr005_tree500_mul10.csv`, and `use_train_fe_seed1_leave31_lr005_tree500_mul15.csv` in the `output` data directory. 
+
+**Note that there is a shell script file named `./predict_code/predict_model.sh` which can be used to invoke all three predictions. But this script got failed with `Permission denied` error even after running this script with elevated rights, using `sudo`.**
+**
 
 ### Model ensembling
-Finally, the ensembling of models is done by executing the following python script.
 
-  `$ python ./ensemble_code/weighted_average_ensemble.py`
+The final step in this reproduction process is combing the three model prediction files into a single final submission file. The python script named `./ensemble_code/weighted_average_ensemble.py` performs this task. 
+
+```
+(py36) $ python ./ensemble_code/weighted_average_ensemble.py
+```
+This task would take about 25 minutes to complete. This script will create the final submission file named `submission.csv` in the `output` data directory.
+
+
+## Issues and solutions
+TODO:
