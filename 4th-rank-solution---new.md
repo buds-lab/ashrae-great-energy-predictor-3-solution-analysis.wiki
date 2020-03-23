@@ -1,4 +1,11 @@
-# Reproducing 4th rank solution
+# Reproducing 4th ranked solution
+
+His final private leaderboard score is 1.235 whereas the public score was 0.936 with a
+rank of 48.
+The 4th ranked solution achieved a score of 0.940 (rank 23) in the public leaderboard and 1.237 in the private leaderboard. The technical detail of this solution has been summarized by the competitor in this Kaggle post. In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch.
+
+
+
 
 The following is the procedure to reproduce the fourth-rank solution.
 
