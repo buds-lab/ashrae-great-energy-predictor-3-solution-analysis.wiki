@@ -23,7 +23,7 @@ The following are the hardware and software specifications of the system on whic
 
 The hardware specifications of the system are:
  - HP EliteDesk (CentOS Linux 7)
- - Intel Core i7-4790 CPU @ 3.60GHz x 8
+ - Intel Core i7-4790 CPU @ 3.60GHz x 8 cores
  - 16 GB RAM and 16 GB Swap memory
 
 The competitor had originally used a server with below hardware specifications.
