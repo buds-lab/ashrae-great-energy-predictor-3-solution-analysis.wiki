@@ -36,8 +36,9 @@ The hardware specifications of the system are:
 ### Software
 This solution was originally developed using the online [Kaggle Notebooks]() that provide Python 3.0 environment with pre-installed common libraries. In order to reproduce this solution on our local machine, we used the Kaggle's official [CPU-only Python docker image](https://github.com/Kaggle/docker-python) as a container. 
 
-**Prerequisites:** We assume that the `Docker` and `Git` were already installed on the system. If not already installed, one can install them by referring to the below links.
-  - [Installing Git on CentOS 7]()
+**Prerequisites:** We assume that the `pip3`, `Git`, and `Docker` were already installed on the system. If not already installed, one can install them by referring to the below links.
+  - [How to Install Python 3 on CentOS 7](https://linuxize.com/post/how-to-install-pip-on-centos-7/)
+  - [Installing Git on CentOS 7](https://linuxize.com/post/how-to-install-git-on-centos-7/)
   - [Docker for Linux Servers](https://docs.docker.com/install/)
 
 1. **Download the solution**
