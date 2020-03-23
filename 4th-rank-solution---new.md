@@ -7,13 +7,13 @@ rank of 48. The technical detail of this solution has been summarized by the com
 
 This solution consists of the following list of directories and files.
 
- - `input` : input dataset (the original competition dataset)
- - `output` : output files created each notebook and the final submission file
- - `exception_label` : IPython notebooks for generating exception labels or outliers
- - `model1` : IPython notebooks for the first model (2 folds XGBoost) training and prediction
- - `model2` : IPython notebooks for the second model (5 folds XGBoost) training and prediction
- - `model3` : IPython notebooks for the third model (3 folds LightGBM) training and prediction
- - `blend_of_model` : IPython notebooks for model ensembling and for creating the final submission file
+ - `input` - Input dataset (the original competition dataset).
+ - `output` - Output files created by each notebook and the final submission file.
+ - `exception_label` - IPython notebooks for generating exception labels or outliers.
+ - `model1` - IPython notebooks for the first model (2 folds XGBoost) training and prediction.
+ - `model2` - IPython notebooks for the second model (5 folds XGBoost) training and prediction.
+ - `model3` - IPython notebooks for the third model (3 folds LightGBM) training and prediction.
+ - `blend_of_model` - IPython notebooks for model ensembling and for creating the final submission file.
 
 ## System configuration
 
@@ -30,18 +30,80 @@ The hardware specifications of the system are:
 **Note:** *The competitor had originally developed this solution using the [Kaggle Notebooks](https://www.kaggle.com/kernels). At the time of writing, the current [hardware specifications of a Kaggle Notebook](https://www.kaggle.com/docs/notebooks#technical-specifications) is:* 
    - CPU Specifications: 4 CPU cores and 16 Gigabytes of RAM
    - GPU Specifications: 2 CPU cores and 13 Gigabytes of RAM
-*Some notebooks, particularly model #1 and model #2, have used GPUs to accelerate the training process. However, in our setup, we have disabled the relevant code (see details below) and used CPUs only.
+
+**Note:** *Some notebooks, particularly model #1 and model #2, have used GPUs to accelerate the training process. However, in our setup, we have disabled the relevant code (see details below) and used CPUs only*.
 
 ### Software
-We used Kaggle's official [CPU-only Python docker image](https://github.com/Kaggle/docker-python) as a container to reproduce this solution. The detailed instructions on how to install Docker and set up the docker-python image can be found [[here|Kaggle's-docker-python-setup]]. 
+This solution was originally developed using the online [Kaggle Notebooks]() that provides Python 3.0 environment with pre-installed common libraries. In order to reproduce this solution on our local machine, we used the Kaggle's official [CPU-only Python docker image](https://github.com/Kaggle/docker-python) as a container. 
 
-#### Starting Jupyter notebook within the Docker container
+**Prerequisites:** We assume that the `Docker` and `Git` were already installed on the system. If not already installed, one can install them by referring to the below links.
+  - [Installing Git on CentOS 7]()
+  - [Docker for Linux Servers](https://docs.docker.com/install/)
 
-Once the docker is installed and the Kaggle's [docker-python](https://github.com/Kaggle/docker-python) image is pulled locally, enter the below command to start the Jupyter notebook.
+1. **Download the solution**
+
+We will start by check out the solution code from GitHub using the `git` command if it was not already downloaded.
+
 ```
+$ pwd
+/home/redhat
+$ git clone git://github.com/buds-lab/ashrae-great-energy-predictor-3-solution-analysis.git
 ```
 
-**Note:** *This command installs an updated version of the xgboost library before starting the Jupyter notebook. This is required because the docker image comes with xgboost version 0.8 whereas the online kaggle kernal uses version 0.9.*
+The contents of `rank-4` directory should be looking like this.
+
+```
+$ cd ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
+$ pwd
+/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
+$ ls -l
+total 30784
+drwxrwxr-x  3 redhat redhat     4096 Mar 20 23:46 exception_label
+drwxrwxr-x  3 redhat redhat     4096 Mar 23 13:36 model1
+drwxrwxr-x  3 redhat redhat     4096 Mar 23 17:01 model2
+drwxrwxr-x  2 redhat redhat     4096 Mar 19 14:23 model3
+-rw-rw-r--  1 redhat redhat   235013 Mar 19 14:23 MODEL SUMMARY.docx
+drwxrwxr-x 30 redhat redhat     4096 Mar 20 23:25 output
+-rw-rw-r--  1 redhat redhat     4238 Mar 19 14:23 readme.md
+-rw-rw-r--  1 redhat redhat 31221401 Mar 19 14:23 solution explaining.mp4
+```
+
+2. **Set up the docker container**
+
+Next, we set up the `kaggle-python` container image locally using the below commands. 
+This step can be skipped if the `kaggle-python` container was already set up on the system by using the [[instructions given here|Kaggle's-docker-python-setup]]. 
+
+```
+$ docker -v
+Docker version 19.03.5, build 633a0ea
+```
+
+Next, we use the below command to pull the CPU-only `kaggle-python` image:
+```
+$ sudo docker pull kaggle/python
+```
+
+This command will take several minutes to download and setup of the `kaggle/python` image locally.
+
+3. **Starting Jupyter notebook within the Docker container**
+
+Once the docker is installed and the Kaggle's [docker-python](https://github.com/Kaggle/docker-python) image is pulled locally, we start the Jupyter notebook under this container using the below command:
+
+```
+$ pwd
+/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
+$ sudo docker run -v $PWD:/tmp/working -w=/tmp/working -p 8888:8888 --rm -it kaggle/python bash -c "pip install xgboost==0.90; pip install jupyter_contrib_nbextensions; pip install jupyter_nbextensions_configurator; jupyter contrib nbextension install --user; jupyter notebook --notebook-dir=/tmp/working --ip='*' --port=8888 --no-browser --allow-root"
+```
+
+This command will start the Jupyter notebook within the `kaggle/python` docker container. Once Jupiter notebook starts successfully, you may see a URL that looks like this
+
+```
+http://df2f674cac7a:8888/?token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523&token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523
+```
+
+You need to copy this URL and change `df2f674cac7a` to `localhost` and paste it on the browser. This will list out the contents of `rank-4` from which you can open and run the required solution notebooks.
+
+**Note**: *You may see some error messages when starting the Jupyter notebook as some libraries are not available or not compatible. You may simply ignore them if the Jupyer notebooks start successfully and if you are able to see the URL. Note also that this command also installs an updated version of the `xgboost` library before starting the Jupyter notebook. This is required because the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9.*
 
 ## Reproducing the solution
 
