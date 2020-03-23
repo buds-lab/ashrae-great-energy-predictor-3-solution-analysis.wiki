@@ -205,15 +205,15 @@ The second model is a 5-folds XGBoost model one per each meter type. We need to 
 
   1. `ashrae-feather-format-for-fast-loading` - This notebook prepares feather format dataset files for faster loading. It reads the original raw datasets from `input/ashrae-energy-prediction/` and saves them as `.ftr` files within the `./output/ashrae-feather-format-for-fast-loading/` directory. This notebook runs for 2 minutes.
 
-  2. `as-meter2-no-1099-xgb-meter0-fold0.ipynb` - This notebook extracts the features, trains an XGBoost model using the first fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold0/submission.csv`. This notebook also runs for about 120 minutes. 
+  2. `as-meter2-no-1099-xgb-meter0-fold0.ipynb` - This notebook extracts the features, trains an XGBoost model using the first fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold0/submission.csv`. This notebook runs for about 120 minutes. 
 
-  3. `as-meter2-no-1099-xgb-meter0-fold1.ipynb` - This notebook extracts the features, trains an XGBoost model using the second fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold1/submission.csv`. This notebook also runs for about 120 minutes. 
+  3. `as-meter2-no-1099-xgb-meter0-fold1.ipynb` - This notebook extracts the features, trains an XGBoost model using the second fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold1/submission.csv`. This notebook runs for about 90 minutes. 
 
-  4. `as-meter2-no-1099-xgb-meter0-fold2.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold2/submission.csv`. This notebook also runs for about 120 minutes. 
+  4. `as-meter2-no-1099-xgb-meter0-fold2.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold2/submission.csv`. This notebook runs for about 250 minutes. 
 
-  5. `as-meter2-no-1099-xgb-meter0-fold3.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold3/submission.csv`. This notebook also runs for about 120 minutes. 
+  5. `as-meter2-no-1099-xgb-meter0-fold3.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold3/submission.csv`. This notebook runs for about X minutes. 
 
-  6. `as-meter2-no-1099-xgb-meter0-fold4.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold4/submission.csv`. This notebook also runs for about 120 minutes. 
+  6. `as-meter2-no-1099-xgb-meter0-fold4.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold4/submission.csv`. This notebook runs for about X minutes. 
 
   7. `as-meter2-no-1099-xgb-meter0.ipynb` - This notebook combines the prediction from all individual fivefold models and creates a single submission file for meter 0, `output/as-meter2-no-1099-xgb-meter0/submission.csv`, after accounting for exception labels. This notebook runs for X minutes.
 
@@ -231,17 +231,46 @@ The third model is based on a public kernel that uses a 3 folds LightGBM model. 
 
   1. `ashrae-kfold-lightgbm-without-leak-1-08.ipynb` - This notebook is a fork from [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08) that uses a 3-fold lightGBM model without using the leaked dataset. This notebook runs for X minutes.
 
-### Blend of models
-
-* How long does it take for each of these notebooks to run on the machine specified above?* 
-*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
-*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+### Model ensembling
 
 The individual prediction files from the above three models are combined to generate the final submission file. We need to execute the following notebook to generate the final submission file.
-  1. `as-leakage-replace-new.ipynb`
 
+  1. `as-leakage-replace-new.ipynb` - This notebook calculates the weights for each model using the leaked dataset and stores the combined final submission file into `output/as-leakage-replace-new/submission.csv`. This notebook runs for X minutes.
 
 
 ## Issues and fixes
 Here is the list of issues and their possible fixes in addition to those mentioned above.
-  1. xgboost version issue.
+
+  1. **Jupyter notebook start errors**
+
+   The command for starting Jupyter notebook under the container will show the following error messages.
+   ```
+   mxnet 1.3.0.post0 has requirement numpy<1.15.0,>=1.8.2, but you'll have numpy 1.15.2 which is incompatible.
+   kmeans-smote 0.1.0 has requirement imbalanced-learn<0.4,>=0.3.1, but you'll have imbalanced-learn 0.5.0.dev0 which is incompatible.
+   kmeans-smote 0.1.0 has requirement numpy<1.15,>=1.13, but you'll have numpy 1.15.2 which is incompatible.
+   fastai 0.7.0 has requirement torch<0.4, but you'll have torch 0.4.1 which is incompatible.
+   anaconda-client 1.7.2 has requirement python-dateutil>=2.6.1, but you'll have python-dateutil 2.6.0 which is incompatible.
+   imbalanced-learn 0.5.0.dev0 has requirement scikit-learn>=0.20, but you'll have scikit-learn 0.19.1 which is incompatible.
+   ```
+These errors can be ignored as this solution does not use any of these libraries.
+
+  2. **Plotly errors**
+
+   Some notebooks may through the following plotly errors.
+
+   ```
+   ImportError: cannot import name 'subplots'
+   ModuleNotFoundError: No module named 'plotly.express'
+   ```
+
+   The plotly library installed in the local kaggle-python image is `3.3.0` whereas the online kaggle notebook uses the latest version `4.5.2.`. Since plotly function are not used any of the notebooks, this error is fixed by commenting out the below two import statements. 
+   ```
+   # from plotly import tools, subplots
+   # import plotly.express as px
+   ```
+
+   3. **XGBoostError: Unknown objective function reg:squarederror**
+   This error also occurs because the local docker image comes with xgboost version 0.8 whereas the online Kaggle kernel uses version 0.9. This fixed by installing xgboost version 0.9 before starting the Jupyter notebook.
+
+   4. **XGBoostError: Exception in gpu_hist: NCCL failure :unhandled cuda error**
+   This error occurs when using *tree_method='gpu_hist'* in the XGBoost model as the the library looks for GPUs on the machine. This is fixed by changing `gpu_hist` to `hist`.
