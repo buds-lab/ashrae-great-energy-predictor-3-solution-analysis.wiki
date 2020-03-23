@@ -68,7 +68,42 @@ drwxrwxr-x 30 redhat redhat     4096 Mar 20 23:25 output
 -rw-rw-r--  1 redhat redhat 31221401 Mar 19 14:23 solution explaining.mp4
 ```
 
-2. **Set up the docker container**
+2. **Installing Kaggle API**
+
+The [Kaggle API](https://github.com/Kaggle/kaggle-api) is a python package that enables accessing competition datasets using a command-line interface. This is required for us to download the original competition dataset and the output files from third-party kernels. 
+
+We install the Kaggle API using `pip3`
+
+```
+$ pip3 install kaggle
+```
+
+Let's make sure it works properly and also verify the version
+```
+$ kaggle --version
+Kaggle API 1.5.6
+```
+After the installation, we also need to set up the API credentials before using it. You need to have a Kaggle account and the details can be found [here](https://github.com/Kaggle/kaggle-api).
+
+3. **Set up the input dataset**
+
+Next, we download and set up the [original competition dataset](https://www.kaggle.com/c/ashrae-energy-prediction/data) using the Kaggle API's command-line interface. 
+
+We execute the following commands sequentially to download and extract the original competition dataset into the input data directory.
+
+```
+$ pwd
+/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
+$ mkdir input
+$ cd input
+$ kaggle competitions download -c ashrae-energy-prediction
+$ unzip ashrae-energy-prediction.zip
+$ rm ashrae-energy-prediction.zip
+$ ls -l
+$ cd ../
+```
+
+4. **Set up the docker container**
 
 Next, we set up the `kaggle-python` docker container locally using the below commands. 
 This step can be skipped if the container was already set up on the system by using the [[instructions given here|Kaggle's-docker-python-setup]]. 
@@ -85,7 +120,7 @@ $ sudo docker pull kaggle/python
 
 This command will take several minutes to download and setup of the `kaggle-python` container locally.
 
-3. **Starting Jupyter notebook within the Docker container**
+5. **Starting Jupyter notebook within the Docker container**
 
 Once the docker is installed and the Kaggle's [docker-python](https://github.com/Kaggle/docker-python) image is pulled locally, we start the Jupyter notebook under this container using the below command:
 
@@ -107,32 +142,15 @@ You need to copy this URL and change `df2f674cac7a` to `localhost` and paste it 
 
 ## Reproducing the solution
 
-The reproduction of this solution involves four steps:
+The reproduction of this solution involves three steps:
 
-  - Setting up the input dataset
-  - Data pre-processing (generating exception labels or outliers)
-  - Model development and prediction
-  - Model ensembling
+  - Data pre-processing (generating exception labels or outliers).
+  - Model development and prediction.
+  - Model ensembling.
 
 We explain these steps and the required commands in detail below.
 
-### Setting up the input dataset
-
-First, we download and set up the [original competition dataset](https://www.kaggle.com/c/ashrae-energy-prediction/data) using the Kaggle API's command-line interface. The installation instructions can be found [here]().
-
-We execute the following commands sequentially to download and extract the original competition dataset into the input data directory.
-
-```
-$ pwd
-/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
-$ mkdir input
-$ cd input
-$ kaggle competitions download -c ashrae-energy-prediction
-$ unzip ashrae-energy-prediction.zip
-$ rm ashrae-energy-prediction.zip
-$ ls -l
-$ cd ../
-```
+**Note**: It is very important to execute one notebook at a time and shut down the current notebook before starting the next one to reuse the main memory.
 
 ### Data pre-processing (generating exception labels or outliers)
 After setting up the input dataset, the next step is to pre-process the dataset to prepare the exception labels or outliers which are excluded from the model development and prediction process. 
