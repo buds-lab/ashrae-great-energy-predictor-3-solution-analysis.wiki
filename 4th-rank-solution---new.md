@@ -1,7 +1,7 @@
 # Reproducing 4th ranked solution
 
 The 4th ranked solution's private leaderboard score is 1.235 whereas the public score was 0.936 with a
-rank of 48. The technical detail of this solution has been summarized by the competitor in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/124788). In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch.
+rank of 48. The technical detail of this solution has been summarized by the competitor in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/124788). We describe here the code structure and step-by-step instructions on how to reproduce this solution from scratch.
 
 ## Directory structure
 
@@ -27,14 +27,14 @@ The hardware specifications of the system are:
   - Intel Core i7-4790 CPU @ 3.60GHz x 8 cores
   - 16 GB RAM and 16 GB Swap memory
 
-**Note:** *The competitor had originally developed this solution using the [Kaggle Notebooks](https://www.kaggle.com/kernels). At the time of writing, the current [hardware specifications of a Kaggle Notebook](https://www.kaggle.com/docs/notebooks#technical-specifications) is:* 
+**Note:** *The competitor had originally developed this solution using the [Kaggle Notebooks](https://www.kaggle.com/kernels). At the time of writing, the current [hardware specifications of a Kaggle Notebook](https://www.kaggle.com/docs/notebooks#technical-specifications) are:* 
    - CPU Specifications: 4 CPU cores and 16 Gigabytes of RAM
    - GPU Specifications: 2 CPU cores and 13 Gigabytes of RAM
 
-**Note:** *Some notebooks, particularly model #1 and model #2, have used GPUs to accelerate the training process. However, in our setup, we have disabled the relevant code (see details below) and used CPUs only*.
+**Note:** *Some notebooks, particularly model #1 and model #2, have used GPUs to accelerate the training process. However, in our setup, we have modified the relevant code (see details below) to use CPUs only*.
 
 ### Software
-This solution was originally developed using the online [Kaggle Notebooks]() that provides Python 3.0 environment with pre-installed common libraries. In order to reproduce this solution on our local machine, we used the Kaggle's official [CPU-only Python docker image](https://github.com/Kaggle/docker-python) as a container. 
+This solution was originally developed using the online [Kaggle Notebooks]() that provide Python 3.0 environment with pre-installed common libraries. In order to reproduce this solution on our local machine, we used the Kaggle's official [CPU-only Python docker image](https://github.com/Kaggle/docker-python) as a container. 
 
 **Prerequisites:** We assume that the `Docker` and `Git` were already installed on the system. If not already installed, one can install them by referring to the below links.
   - [Installing Git on CentOS 7]()
@@ -50,7 +50,7 @@ $ pwd
 $ git clone git://github.com/buds-lab/ashrae-great-energy-predictor-3-solution-analysis.git
 ```
 
-The contents of `rank-4` directory should be looking like this.
+After check out, the contents of `rank-4` directory should be looking like this.
 
 ```
 $ cd ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
@@ -70,7 +70,7 @@ drwxrwxr-x 30 redhat redhat     4096 Mar 20 23:25 output
 
 2. **Set up the docker container**
 
-Next, we set up the `kaggle-python` container image locally using the below commands. 
+Next, we set up the `kaggle-python` docker container locally using the below commands. 
 This step can be skipped if the container was already set up on the system by using the [[instructions given here|Kaggle's-docker-python-setup]]. 
 
 ```
@@ -83,7 +83,7 @@ Next, we use the below command to pull the CPU-only `kaggle-python` image:
 $ sudo docker pull kaggle/python
 ```
 
-This command will take several minutes to download and setup of the `kaggle/python` image locally.
+This command will take several minutes to download and setup of the `kaggle-python` container locally.
 
 3. **Starting Jupyter notebook within the Docker container**
 
@@ -101,9 +101,9 @@ This command will start the Jupyter notebook within the `kaggle/python` docker c
 http://df2f674cac7a:8888/?token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523&token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523
 ```
 
-You need to copy this URL and change `df2f674cac7a` to `localhost` and paste it on the browser. This will list out the contents of `rank-4` from which you can open and run the required solution notebooks.
+You need to copy this URL and change `df2f674cac7a` to `localhost` and paste it on the browser. This will list out the contents of `rank-4` directory from which we can open and run the required solution notebooks.
 
-**Note**: *You may see some error messages when starting the Jupyter notebook as some libraries are not available or not compatible. You may simply ignore them if the Jupyer notebooks start successfully and if you are able to see the URL. Note also that this command also installs an updated version of the `xgboost` library before starting the Jupyter notebook. This is required because the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9.*
+**Note**: *You may see some error messages when starting the Jupyter notebook as some libraries are not available or not compatible. You may simply ignore them if the Jupyer notebook starts successfully and if you are able to see the URL. Note also that this command installs an updated version of the `xgboost` library before starting the Jupyter notebook. This is required because the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9.*
 
 ## Reproducing the solution
 
