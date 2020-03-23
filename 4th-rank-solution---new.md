@@ -43,103 +43,102 @@ This solution was originally developed using the online [Kaggle Notebooks]() tha
 
 1. **Download the solution**
 
-We will start by check out the solution code from GitHub using the `git` command if it was not already downloaded.
+   We will start by check out the solution code from GitHub using the `git` command if it was not already downloaded.
 
-```
-$ pwd
-/home/redhat
-$ git clone git://github.com/buds-lab/ashrae-great-energy-predictor-3-solution-analysis.git
-```
+   ```
+   $ pwd
+   /home/redhat
+   $ git clone git://github.com/buds-lab/ashrae-great-energy-predictor-3-solution-analysis.git
+   ```
 
-After check out, the contents of `rank-4` directory should be looking like this.
+   After check out, the contents of `rank-4` directory should be looking like this.
 
-```
-$ cd ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
-$ pwd
-/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
-$ ls -l
-total 30784
-drwxrwxr-x  3 redhat redhat     4096 Mar 20 23:46 exception_label
-drwxrwxr-x  3 redhat redhat     4096 Mar 23 13:36 model1
-drwxrwxr-x  3 redhat redhat     4096 Mar 23 17:01 model2
-drwxrwxr-x  2 redhat redhat     4096 Mar 19 14:23 model3
--rw-rw-r--  1 redhat redhat   235013 Mar 19 14:23 MODEL SUMMARY.docx
-drwxrwxr-x 30 redhat redhat     4096 Mar 20 23:25 output
--rw-rw-r--  1 redhat redhat     4238 Mar 19 14:23 readme.md
--rw-rw-r--  1 redhat redhat 31221401 Mar 19 14:23 solution explaining.mp4
-```
+   ```
+   $ cd ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
+   $ pwd
+   /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
+   $ ls -l
+   total 30784
+   drwxrwxr-x  3 redhat redhat     4096 Mar 20 23:46 exception_label
+   drwxrwxr-x  3 redhat redhat     4096 Mar 23 13:36 model1
+   drwxrwxr-x  3 redhat redhat     4096 Mar 23 17:01 model2
+   drwxrwxr-x  2 redhat redhat     4096 Mar 19 14:23 model3
+   -rw-rw-r--  1 redhat redhat   235013 Mar 19 14:23 MODEL SUMMARY.docx
+   drwxrwxr-x 30 redhat redhat     4096 Mar 20 23:25 output
+   -rw-rw-r--  1 redhat redhat     4238 Mar 19 14:23 readme.md
+   -rw-rw-r--  1 redhat redhat 31221401 Mar 19 14:23 solution explaining.mp4
+   ```
 
-2. **Installing Kaggle API**
+2. **Instal Kaggle API**
 
-The [Kaggle API](https://github.com/Kaggle/kaggle-api) is a python package that enables accessing competition datasets using a command-line interface. This is required for us to download the original competition dataset and the output files from third-party kernels. 
+   The [Kaggle API](https://github.com/Kaggle/kaggle-api) is a python package that enables accessing competition datasets using a command-line interface. This is required for us to download the original competition dataset and the output files from third-party kernels. 
 
-We install the Kaggle API using `pip3`
+   We install the Kaggle API using `pip3`
 
-```
-$ pip3 install kaggle
-```
+   ```
+   $ pip3 install kaggle
+   ```
 
-Let's make sure it works properly and also verify the version
-```
-$ kaggle --version
-Kaggle API 1.5.6
-```
-After the installation, we also need to set up the API credentials before using it. You need to have a Kaggle account and the details can be found [here](https://github.com/Kaggle/kaggle-api).
+   Let's make sure it works properly and also verify the version
+   ```
+   $ kaggle --version
+   Kaggle API 1.5.6
+   ```
+
+   After the installation, we also need to set up the API credentials before using it. You need to have a Kaggle account and the details can be found [here](https://github.com/Kaggle/kaggle-api).
 
 3. **Set up the input dataset**
 
-Next, we download and set up the [original competition dataset](https://www.kaggle.com/c/ashrae-energy-prediction/data) using the Kaggle API's command-line interface. 
+   Next, we download and set up the [original competition dataset](https://www.kaggle.com/c/ashrae-energy-prediction/data) using the Kaggle API's command-line interface. 
 
-We execute the following commands sequentially to download and extract the original competition dataset into the input data directory.
+   We execute the following commands sequentially to download and extract the original competition dataset into the input data directory.
 
-```
-$ pwd
-/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
-$ mkdir input
-$ cd input
-$ kaggle competitions download -c ashrae-energy-prediction
-$ unzip ashrae-energy-prediction.zip
-$ rm ashrae-energy-prediction.zip
-$ ls -l
-$ cd ../
-```
+   ```
+   $ pwd
+   /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
+   $ mkdir input
+   $ cd input
+   $ kaggle competitions download -c ashrae-energy-prediction
+   $ unzip ashrae-energy-prediction.zip
+   $ rm ashrae-energy-prediction.zip
+   $ ls -l
+   $ cd ../
+   ```
 
 4. **Set up the docker container**
 
-Next, we set up the `kaggle-python` docker container locally using the below commands. 
-This step can be skipped if the container was already set up on the system by using the [[instructions given here|Kaggle's-docker-python-setup]]. 
+   Next, we set up the `kaggle-python` docker container locally using the below commands. This step can be skipped if the container was already set up on the system by using the [[instructions given here|Kaggle's-docker-python-setup]]. 
 
-```
-$ docker -v
-Docker version 19.03.5, build 633a0ea
-```
+   ```
+   $ docker -v
+   Docker version 19.03.5, build 633a0ea
+   ```
 
-Next, we use the below command to pull the CPU-only `kaggle-python` image:
-```
-$ sudo docker pull kaggle/python
-```
+   Next, we use the below command to pull the CPU-only `kaggle-python` image:
+   ```
+   $ sudo docker pull kaggle/python
+   ```
 
-This command will take several minutes to download and setup of the `kaggle-python` container locally.
+   This command will take several minutes to download and setup of the `kaggle-python` container locally.
 
 5. **Starting Jupyter notebook within the Docker container**
+   Once the docker is installed and the Kaggle's [docker-python](https://github.com/Kaggle/docker-python) image is pulled locally, we start the Jupyter notebook under this container using the below command:
 
-Once the docker is installed and the Kaggle's [docker-python](https://github.com/Kaggle/docker-python) image is pulled locally, we start the Jupyter notebook under this container using the below command:
+   ```
+   $ pwd
+   /home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
+   $ sudo docker run -v $PWD:/tmp/working -w=/tmp/working -p 8888:8888 --rm -it kaggle/python bash -c "pip install    xgboost==0.90; pip install jupyter_contrib_nbextensions; pip install jupyter_nbextensions_configurator; jupyter contrib nbextension install --user; jupyter notebook --notebook-dir=/tmp/working --ip='*' --port=8888 --no-browser --allow-root"
+   ```
 
-```
-$ pwd
-/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-4
-$ sudo docker run -v $PWD:/tmp/working -w=/tmp/working -p 8888:8888 --rm -it kaggle/python bash -c "pip install xgboost==0.90; pip install jupyter_contrib_nbextensions; pip install jupyter_nbextensions_configurator; jupyter contrib nbextension install --user; jupyter notebook --notebook-dir=/tmp/working --ip='*' --port=8888 --no-browser --allow-root"
-```
+   This command will start the Jupyter notebook within the `kaggle/python` docker container. Once Jupiter notebook starts successfully, you may see a URL that looks like this
 
-This command will start the Jupyter notebook within the `kaggle/python` docker container. Once Jupiter notebook starts successfully, you may see a URL that looks like this
+   ```
+   http://df2f674cac7a:8888/?   token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523&token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523
+   ```
 
-```
-http://df2f674cac7a:8888/?token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523&token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523
-```
+   We need to copy this URL and change `df2f674cac7a` to `localhost` and paste it on the browser. This will list out the contents of `rank-4` directory from which we can open and run the required solution notebooks.
 
-You need to copy this URL and change `df2f674cac7a` to `localhost` and paste it on the browser. This will list out the contents of `rank-4` directory from which we can open and run the required solution notebooks.
-
-**Note**: *You may see some error messages when starting the Jupyter notebook as some libraries are not available or not compatible. You may simply ignore them if the Jupyer notebook starts successfully and if you are able to see the URL. Note also that this command installs an updated version of the `xgboost` library before starting the Jupyter notebook. This is required because the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9.*
+   **Note**: *You may see some error messages when starting the Jupyter notebook as some libraries are not available or not compatible. You may simply ignore them if the Jupyer notebook starts successfully and if you are able to see the URL. Note also that this command installs an updated version of the `xgboost` library before starting the Jupyter notebook. This is required because the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9.*
 
 ## Reproducing the solution
 
