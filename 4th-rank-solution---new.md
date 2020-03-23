@@ -1,60 +1,101 @@
 # Reproducing 4th ranked solution
 
-His final private leaderboard score is 1.235 whereas the public score was 0.936 with a
-rank of 48.
-The 4th ranked solution achieved a score of 0.940 (rank 23) in the public leaderboard and 1.237 in the private leaderboard. The technical detail of this solution has been summarized by the competitor in this Kaggle post. In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch.
-
-
-
-
-The following is the procedure to reproduce the fourth-rank solution.
+The 4th ranked solution's private leaderboard score is 1.235 whereas the public score was 0.936 with a
+rank of 48. The technical detail of this solution has been summarized by the competitor in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/124788). In this post, we describe the code structure and step-by-step instructions on how to reproduce this solution from scratch.
 
 ## Directory structure
- - input : input dataset (the original competition dataset)
- - output : output files created by the notebooks in a separate directory
- - exception_label : notebooks for generating exception labels
- - model1 : model #1 notebooks
- - model2 : model #2 notebooks
- - model3 : model #3 notebooks
- - blend_of_model : notebooks for creating the final submission file
+
+This solution consists of the following list of directories and files.
+
+ - `input` : input dataset (the original competition dataset)
+ - `output` : output files created each notebook and the final submission file
+ - `exception_label` : IPython notebooks for generating exception labels or outliers
+ - `model1` : IPython notebooks for the first model (2 folds XGBoost) training and prediction
+ - `model2` : IPython notebooks for the second model (5 folds XGBoost) training and prediction
+ - `model3` : IPython notebooks for the third model (3 folds LightGBM) training and prediction
+ - `blend_of_model` : IPython notebooks for model ensembling and for creating the final submission file
 
 ## System configuration
 
-*What are the specifications of the machine/hardware/AWS node that was used to replicate?*
+The following are the hardware and software specifications of the system on which this solution was reproduced from scratch.
 
-This solution was originally developed in the Kaggle kernel environment. We have made some changes to the solution to make it reproducible in a local machine using the [Kaggle Python docker image](https://github.com/Kaggle/docker-python) image. The detailed instructions for setting up Kaggle Python docker image can be found [[here|Kaggle's-docker-python-setup]].
+### Hardware
+
+The hardware specifications of the system are:
+
+  - HP EliteDesk (CentOS Linux 7)
+  - Intel Core i7-4790 CPU @ 3.60GHz x 8 cores
+  - 16 GB RAM and 16 GB Swap memory
+
+**Note:** *The competitor had originally developed this solution using the [Kaggle Notebooks](https://www.kaggle.com/kernels). At the time of writing, the current [hardware specifications of a Kaggle Notebook](https://www.kaggle.com/docs/notebooks#technical-specifications) is:* 
+   - CPU Specifications: 4 CPU cores and 16 Gigabytes of RAM
+   - GPU Specifications: 2 CPU cores and 13 Gigabytes of RAM
+*Some notebooks, particularly model #1 and model #2, have used GPUs to accelerate the training process. However, in our setup, we have disabled the relevant code (see details below) and used CPUs only.
+
+### Software
+We used Kaggle's official [CPU-only Python docker image](https://github.com/Kaggle/docker-python) as a container to reproduce this solution. The detailed instructions on how to install Docker and set up the docker-python image can be found [[here|Kaggle's-docker-python-setup]]. 
+
+#### Starting Jupyter notebook within the Docker container
+
+Once the docker is installed and the Kaggle's [docker-python](https://github.com/Kaggle/docker-python) image is pulled locally, enter the below command to start the Jupyter notebook.
+```
+```
+
+**Note:** *This command installs an updated version of the xgboost library before starting the Jupyter notebook. This is required because the docker image comes with xgboost version 0.8 whereas the online kaggle kernal uses version 0.9.*
 
 ## Reproducing the solution
 
-This solution involves three steps:
-1. Generating exception labels (outliers)
-2. Model development
-3. Blend of models.
+The reproduction of this solution involves four steps:
 
-### Generating exception labels
+  - Setting up the input dataset
+  - Data pre-processing (generating exception labels or outliers)
+  - Model development and prediction
+  - Model ensembling
 
-* How long does it take for each of these notebooks to run on the machine specified above?* 
-*Are there any manual interventions needed before, during or after running this script? For example, is there any reason that a person needs to monitor the progress of the running of this script?* 
-*If you had any issues replicating this step, please outline those issues and how they were fixed. For example, did the script cause the instance to crash? Did the script throw an error or have any bugs in it? Did the script require any special interventions or hardware/software to run successfully?* 
+We explain these steps and the required commands in detail below.
 
-We need to execute the following notebooks sequentially to generate the final exception label file `train_exception.pkl` which is required by other notebooks. 
+### Setting up the input dataset
 
-   1. `ashrae-data-minification.ipynb` - this notebook reads the original competition dataset files, minimizes the memory usage, and saves them as `.pkl` files.
+First, we download and set up the [original competition dataset](https://www.kaggle.com/c/ashrae-energy-prediction/data) using the Kaggle API*'s command-line interface. The installation instructions can be found [here]().
 
-   2. `ashrae-baseline-lgbm.ipynb` - a fork of [this public kernel](https://www.kaggle.com/kyakovlev/ashrae-baseline-lgbm) using lightgbm model
+We execute the following commands sequentially to download and extract the original competition dataset into the input data directory.
 
-   3. `ashrae-baseline-lgbm-predict.ipynb` - predictions from the `ashrae-baseline-lgbm.ipynb` model
+```
+$ pwd
+/home/redhat/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-5
+$ mkdir input
+$ cd input
+$ kaggle competitions download -c ashrae-energy-prediction
+$ unzip ashrae-energy-prediction.zip
+$ rm ashrae-energy-prediction.zip
+$ ls -l
+$ cd ../
+```
 
-   4. `ashrae-eda-2.ipynb` - Exporatory Data Analysis (EDA) notebook that assigns exception labels to the training set by manually visualizing the data points
+### Data pre-processing (generating exception labels or outliers)
+After setting up the input dataset, the next step is to pre-process the dataset to prepare the exception labels or outliers which are excluded from the model development and prediction process. 
 
-   5. `ashrae-test-exception-label.ipynb` - generates exception labels for the test dataset
+Unlike other solutions, the competitor had used a tedious process, both automatic and manual steps, to identify and eliminate the outlier data points. We need to execute the following IPython notebooks sequentially to get the final exception label file `train_exception.pkl` which is required by other notebooks.
+ 
+   1. `ashrae-data-minification.ipynb` - this notebook reads the original competition dataset files, minimizes the memory usage, and saves them as `.pkl` files that are used by other notebooks. This notebook will run for X minutes.
 
-   6. `ashrae-eda-exception-label1.ipynb` - updates the exception labels.
-   7. `fork-of-ashrae-eda-exception-label2.ipynb` - updates the exception labels for different time slots
-   8. `ashrae-eda-exception-label5.ipynb` - updates the exception labels for different time slots
-   9. `fork-of-ashrae-eda-exception-label5.ipynb` - updates the exception labels for different time slots
+   2. `ashrae-baseline-lgbm.ipynb` - a fork of [this public kernel](https://www.kaggle.com/kyakovlev/ashrae-baseline-lgbm) using lightgbm model. This notebook will run for X minutes.
 
-Note that the `test-lgb-model` was a private dataset shared by the competitor.
+   3. `ashrae-baseline-lgbm-predict.ipynb` - this notebook make predictions using the models created by the previous notebook `ashrae-baseline-lgbm.ipynb`. This notebook will run for X minutes.
+
+   4. `ashrae-eda-2.ipynb` - Exploratory Data Analysis (EDA) notebook that assigns exception labels to the training set after manually visualizing the data points. This notebook also uses the final submission files created by the `ashrae-baseline-lgbm.ipynb` and `ashrae-baseline-lgbm-predict.ipynb`. This notebook will run for X minutes.
+
+   5. `ashrae-test-exception-label.ipynb` - This notebook generates exception labels for the test dataset and it will run for X minutes
+
+   6. `ashrae-eda-exception-label1.ipynb` - This notebook updates the exception labels generated by the previous notebook. This notebook will run for X minutes
+
+   7. `fork-of-ashrae-eda-exception-label2.ipynb` - This notebook updates the exception labels for different time slots that we manually identified as outliers. This notebook will run for x minutes.
+
+   8. `ashrae-eda-exception-label5.ipynb` - This notebook also updates the exception labels for different time slots that we manually identified as outliers. This notebook will run for x minutes.
+
+   9. `fork-of-ashrae-eda-exception-label5.ipynb` - This notebook also updates the exception labels for different time slots that we manually identified as outliers. This is the final notebook of pre-processing that creates the final exception label file named `train_exception.pkl`. This notebook will run for x minutes.
+
+**Note:**  *We encountered some missing python library issues while running these notebooks. The list of issues and their fixes can be found [here](). Also, the `test-lgb-model` was a private dataset shared by the competitor.* 
 
 ### Model development
 There are three models involved in this solution. They are implemented independently and their predictions are combined to make the final submission file.
@@ -111,3 +152,9 @@ The third model is a public kernel. We need to execute the below notebook to gen
 
 The individual prediction files from the above three models are combined to generate the final submission file. We need to execute the following notebook to generate the final submission file.
   1. `as-leakage-replace-new.ipynb`
+
+
+
+## Issues and fixes
+Here is the list of issues and their possible fixes in addition to those mentioned above.
+  1. xgboost version issue.
