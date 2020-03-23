@@ -269,8 +269,8 @@ These errors can be ignored as this solution does not use any of these libraries
    # import plotly.express as px
    ```
 
-   3. **XGBoostError: Unknown objective function reg:squarederror**
+  3. **XGBoostError: Unknown objective function reg:squarederror**
    This error also occurs because the local docker image comes with xgboost version 0.8 whereas the online Kaggle kernel uses version 0.9. This fixed by installing xgboost version 0.9 before starting the Jupyter notebook.
 
-   4. **XGBoostError: Exception in gpu_hist: NCCL failure :unhandled cuda error**
+  4. **XGBoostError: Exception in gpu_hist: NCCL failure :unhandled cuda error**
    This error occurs when using *tree_method='gpu_hist'* in the XGBoost model as the the library looks for GPUs on the machine. This is fixed by changing `gpu_hist` to `hist`.
