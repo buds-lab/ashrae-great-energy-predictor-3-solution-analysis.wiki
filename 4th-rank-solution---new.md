@@ -237,7 +237,7 @@ The individual prediction files from the above three models are combined to gene
 
   1. `as-leakage-replace-new.ipynb` - This notebook calculates the weights for each model using the leaked dataset and stores the combined final submission file into `output/final_submission.csv`. This notebook runs for 5 minutes.
 
-In summary, the entire solution would take about 2-3 hours to complete and does not require any manual intervention, after setting up all the required hardware and software.
+In summary, the entire solution would take about 23 hours to complete. It requires manual intervention to start and stop each IPython notebook as per the above steps.
 
 ## Issues and fixes
 Here is the list of issues and their possible fixes in addition to those mentioned above.
