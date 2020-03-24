@@ -197,7 +197,7 @@ The first model is a 2 folds XGBoost model. We need to execute the following not
 
   6. `fork-of-as-2kfold-model6-xgb-fr7d12-pred.ipynb` - This notebook makes the 2-fold XGBoost model predictions using previously created model binary finals and saves the final prediction file into `output/fork-of-as-2kfold-model6-xgb-fr7d12-pred/submission.csv`. This notebook runs for 22 minutes. 
 
-**Note**: *We encountered `xgboost` library issue as the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9. More details about this issue and the fix can be found [here](). In addition to this, we also set the `tree_method` parameter to `hist`, instead of `gpu_hist`, to use the CPUs only*.
+**Note**: *We encountered `xgboost` library issue as the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9. More details about this issue and the fix can be found in the `issues and fixes` section at the bottom of this page. In addition to this, we also set the `tree_method` parameter to `hist`, instead of `gpu_hist`, to use the CPUs only*.
 
 #### Second model - 5 folds XGBoost per meter type
 
