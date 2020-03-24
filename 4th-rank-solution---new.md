@@ -203,7 +203,7 @@ The first model is a 2 folds XGBoost model. We need to execute the following not
 
 The second model is a 5-folds XGBoost model one per each meter type. We need to execute the following notebooks sequentially to general the final prediction file.
 
-  1. `ashrae-feather-format-for-fast-loading` - This notebook prepares feather format dataset files for faster loading. It reads the original raw datasets from `input/ashrae-energy-prediction/` and saves them as `.ftr` files within the `./output/ashrae-feather-format-for-fast-loading/` directory. This notebook runs for 2 minutes.
+  1. `ashrae-feather-format-for-fast-loading.ipynb` - This notebook prepares feather format dataset files for faster loading. It reads the original raw datasets from `input/ashrae-energy-prediction/` and saves them as `.ftr` files within the `./output/ashrae-feather-format-for-fast-loading/` directory. This notebook runs for 2 minutes.
 
   2. `as-meter2-no-1099-xgb-meter0-fold0.ipynb` - This notebook extracts the features, trains an XGBoost model using the first fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold0/submission.csv`. This notebook runs for about 115 minutes. 
 
