@@ -133,7 +133,7 @@ This solution was originally developed using the online [Kaggle Notebooks]() tha
    This command will start the Jupyter notebook within the `kaggle/python` docker container. Once Jupiter notebook starts successfully, you may see a URL that looks like this
 
    ```
-   http://df2f674cac7a:8888/?   token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523&token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523
+   http://df2f674cac7a:8888/?token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523&token=6102d3b125ffe5513d77bd437ee930db5d8ec23612978523
    ```
 
    We need to copy this URL and change `df2f674cac7a` to `localhost` and paste it on the browser. This will list out the contents of `rank-4` directory from which we can open and run the required solution notebooks.
@@ -150,7 +150,7 @@ The reproduction of this solution involves three steps:
 
 We explain these steps and the required commands in detail below.
 
-**Note**: It is very important to execute one notebook at a time and shut down the current notebook before starting the next one to reuse the main memory.
+**Note**: *We have to execute one notebook at a time and shut down the current notebook before starting the next one to reuse the main memory*.
 
 ### Data pre-processing (generating exception labels or outliers)
 After setting up the input dataset, the next step is to pre-process the dataset to prepare the exception labels or outliers which are excluded from the model development and prediction process. 
@@ -237,6 +237,7 @@ The individual prediction files from the above three models are combined to gene
 
   1. `as-leakage-replace-new.ipynb` - This notebook calculates the weights for each model using the leaked dataset and stores the combined final submission file into `output/final_submission.csv`. This notebook runs for 5 minutes.
 
+In summary, the entire solution would take about 2-3 hours to complete and does not require any manual intervention, after setting up all the required hardware and software.
 
 ## Issues and fixes
 Here is the list of issues and their possible fixes in addition to those mentioned above.
@@ -270,7 +271,7 @@ These errors can be ignored as this solution does not use any of these libraries
    ```
 
   3. **XGBoostError: Unknown objective function reg:squarederror**
-   This error also occurs because the local docker image comes with xgboost version 0.8 whereas the online Kaggle kernel uses version 0.9. This fixed by installing xgboost version 0.9 before starting the Jupyter notebook.
+     This error also occurs because the local docker image comes with xgboost version 0.8 whereas the online Kaggle kernel uses version 0.9. This fixed by installing xgboost version 0.9 before starting the Jupyter notebook.
 
   4. **XGBoostError: Exception in gpu_hist: NCCL failure :unhandled cuda error**
-   This error occurs when using *tree_method='gpu_hist'* in the XGBoost model as the the library looks for GPUs on the machine. This is fixed by changing `gpu_hist` to `hist`.
+     This error occurs when using *tree_method='gpu_hist'* in the XGBoost model as the the library looks for GPUs on the machine. This is fixed by changing `gpu_hist` to `hist`.
