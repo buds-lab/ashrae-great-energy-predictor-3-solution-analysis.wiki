@@ -185,17 +185,17 @@ There are three models involved in this solution. They are implemented independe
 
 The first model is a 2 folds XGBoost model. We need to execute the following notebooks sequentially to general the final prediction file of this model. 
 
-  1. `as-data-minification.ipynb` - This notebook reads the original competition dataset files from `input/ashrae-energy-prediction/`, minimizes the memory usage, and saves them as `.pkl` files within the `./output/as-data-minification/` directory. This notebook runs for 2 minutes.
+  1. `as-data-minification.ipynb` - This notebook reads the original competition dataset files from `input/ashrae-energy-prediction/`, minimizes the memory usage, and saves them as `.pkl` files within the `./output/as-data-minification/` directory. This notebook ran for 2 minutes.
 
-  2. `fork-of-as-2kfold-model6-train-df.ipynb` - This notebook extracts the features and stores the training dataset file `train_df.pml` in to the `output/fork-of-as-2kfold-model6-train-df` directory. This notebook runs for 5 minutes.
+  2. `fork-of-as-2kfold-model6-train-df.ipynb` - This notebook extracts the features and stores the training dataset file `train_df.pml` in to the `output/fork-of-as-2kfold-model6-train-df` directory. This notebook ran for 5 minutes.
 
-  3. `fork-of-as-2kfold-model6-test-df.ipynb` - This notebook extracts the features and stores the testing dataset file `test_df.pml` in to the `output/fork-of-as-2kfold-model6-test-df` directory. This notebook runs for 8 minutes.
+  3. `fork-of-as-2kfold-model6-test-df.ipynb` - This notebook extracts the features and stores the testing dataset file `test_df.pml` in to the `output/fork-of-as-2kfold-model6-test-df` directory. This notebook ran for 8 minutes.
 
-  4. `fork-of-as-2kfold-model6-xgb-fr7d12-fold0.ipynb` - This notebook trains an XGBoost model using the first fold training set and stores the binary model into `output/fork-of-as-2kfold-model6-xgb-fr7d12-fold0/xgb_kfold_1.bin`. This notebook runs for 58 minutes. 
+  4. `fork-of-as-2kfold-model6-xgb-fr7d12-fold0.ipynb` - This notebook trains an XGBoost model using the first fold training set and stores the binary model into `output/fork-of-as-2kfold-model6-xgb-fr7d12-fold0/xgb_kfold_1.bin`. This notebook ran for 58 minutes. 
 
-  5. `fork-of-as-2kfold-model6-xgb-fr7d12-fold1.ipynb` - This notebook trains an XGBoost model using the second fold training set and stores the binary model into `output/fork-of-as-2kfold-model6-xgb-fr7d12-fold1/xgb_kfold_2.bin`. This notebook also runs for 60 minutes. 
+  5. `fork-of-as-2kfold-model6-xgb-fr7d12-fold1.ipynb` - This notebook trains an XGBoost model using the second fold training set and stores the binary model into `output/fork-of-as-2kfold-model6-xgb-fr7d12-fold1/xgb_kfold_2.bin`. This notebook also ran for 60 minutes. 
 
-  6. `fork-of-as-2kfold-model6-xgb-fr7d12-pred.ipynb` - This notebook makes the 2-fold XGBoost model predictions using previously created model binary finals and saves the final prediction file into `output/fork-of-as-2kfold-model6-xgb-fr7d12-pred/submission.csv`. This notebook runs for 22 minutes. 
+  6. `fork-of-as-2kfold-model6-xgb-fr7d12-pred.ipynb` - This notebook makes the 2-fold XGBoost model predictions using previously created model binary finals and saves the final prediction file into `output/fork-of-as-2kfold-model6-xgb-fr7d12-pred/submission.csv`. This notebook ran for 22 minutes. 
 
 **Note**: *We encountered `xgboost` library issue as the docker image comes with `xgboost` version 0.8 whereas the online Kaggle kernel uses version 0.9. More details about this issue and the fix can be found in the `issues and fixes` section at the bottom of this page. In addition to this, we also set the `tree_method` parameter to `hist`, instead of `gpu_hist`, to use the CPUs only*.
 
@@ -203,39 +203,39 @@ The first model is a 2 folds XGBoost model. We need to execute the following not
 
 The second model is a 5-folds XGBoost model one per each meter type. We need to execute the following notebooks sequentially to general the final prediction file.
 
-  1. `ashrae-feather-format-for-fast-loading.ipynb` - This notebook prepares feather format dataset files for faster loading. It reads the original raw datasets from `input/ashrae-energy-prediction/` and saves them as `.ftr` files within the `./output/ashrae-feather-format-for-fast-loading/` directory. This notebook runs for 2 minutes.
+  1. `ashrae-feather-format-for-fast-loading.ipynb` - This notebook prepares feather format dataset files for faster loading. It reads the original raw datasets from `input/ashrae-energy-prediction/` and saves them as `.ftr` files within the `./output/ashrae-feather-format-for-fast-loading/` directory. This notebook ran for 2 minutes.
 
-  2. `as-meter2-no-1099-xgb-meter0-fold0.ipynb` - This notebook extracts the features, trains an XGBoost model using the first fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold0/submission.csv`. This notebook runs for about 115 minutes. 
+  2. `as-meter2-no-1099-xgb-meter0-fold0.ipynb` - This notebook extracts the features, trains an XGBoost model using the first fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold0/submission.csv`. This notebook ran for 115 minutes. 
 
-  3. `as-meter2-no-1099-xgb-meter0-fold1.ipynb` - This notebook extracts the features, trains an XGBoost model using the second fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold1/submission.csv`. This notebook runs for about 85 minutes. 
+  3. `as-meter2-no-1099-xgb-meter0-fold1.ipynb` - This notebook extracts the features, trains an XGBoost model using the second fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold1/submission.csv`. This notebook ran for 85 minutes. 
 
-  4. `as-meter2-no-1099-xgb-meter0-fold2.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold2/submission.csv`. This notebook runs for about 294 minutes. 
+  4. `as-meter2-no-1099-xgb-meter0-fold2.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold2/submission.csv`. This notebook ran for 294 minutes. 
 
-  5. `as-meter2-no-1099-xgb-meter0-fold3.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold3/submission.csv`. This notebook runs for about 110 minutes. 
+  5. `as-meter2-no-1099-xgb-meter0-fold3.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold3/submission.csv`. This notebook ran for 110 minutes. 
 
-  6. `as-meter2-no-1099-xgb-meter0-fold4.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold4/submission.csv`. This notebook runs for about 70 minutes. 
+  6. `as-meter2-no-1099-xgb-meter0-fold4.ipynb` - This notebook extracts the features, trains an XGBoost model using the third fold training set from meter 0, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter0-fold4/submission.csv`. This notebook ran for 70 minutes. 
 
-  7. `as-meter2-no-1099-xgb-meter0.ipynb` - This notebook combines the prediction from all individual fivefold models and creates a single submission file for meter 0, `output/as-meter2-no-1099-xgb-meter0/submission.csv`, after accounting for exception labels. This notebook runs for 4 minutes.
+  7. `as-meter2-no-1099-xgb-meter0.ipynb` - This notebook combines the prediction from all individual fivefold models and creates a single submission file for meter 0, `output/as-meter2-no-1099-xgb-meter0/submission.csv`, after accounting for exception labels. This notebook ran for 4 minutes.
 
-  8. `as-meter2-no-1099-xgb-meter1.ipynb` - This notebook extracts the features, trains a 5-fold XGBoost model using the training set from meter 1, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter1/submission.csv`. This notebook runs for 230 minutes. 
+  8. `as-meter2-no-1099-xgb-meter1.ipynb` - This notebook extracts the features, trains a 5-fold XGBoost model using the training set from meter 1, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter1/submission.csv`. This notebook ran for 230 minutes. 
 
-  9. `as-meter2-no-1099-xgb-meter2.ipynb`- This notebook extracts the features, trains a 5-fold XGBoost model using the training set from meter 2, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter2/submission.csv`. This notebook runs for 26 minutes. 
+  9. `as-meter2-no-1099-xgb-meter2.ipynb`- This notebook extracts the features, trains a 5-fold XGBoost model using the training set from meter 2, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter2/submission.csv`. This notebook ran for 26 minutes. 
 
-  10. `as-meter2-no-1099-xgb-meter3.ipynb`- This notebook extracts the features, trains a 5-fold XGBoost model using the training set from meter 3, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter3/submission.csv`. This notebook runs for 12 minutes. 
+  10. `as-meter2-no-1099-xgb-meter3.ipynb`- This notebook extracts the features, trains a 5-fold XGBoost model using the training set from meter 3, and stores the model prediction into `output/as-meter2-no-1099-xgb-meter3/submission.csv`. This notebook ran for 12 minutes. 
 
-  11. `as-meter2-no-1099-xgb.ipynb` - This notebook combines all predictions from meter 0, 1, 2, and 3 and creates a single prediction file into `output/as-meter2-no-1099-xgb/submission.csv`. This notebook runs for 3 minutes.
+  11. `as-meter2-no-1099-xgb.ipynb` - This notebook combines all predictions from meter 0, 1, 2, and 3 and creates a single prediction file into `output/as-meter2-no-1099-xgb/submission.csv`. This notebook ran for 3 minutes.
 
 #### Third model - 3 folds LightGBM
 
 The third model is based on a public kernel that uses a 3 folds LightGBM model. We need to execute the below notebook to generate the final prediction file from this model.
 
-  1. `ashrae-kfold-lightgbm-without-leak-1-08.ipynb` - This notebook is a fork from [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08) that uses a 3-fold lightGBM model without using the leaked dataset. This notebook runs for 37 minutes.
+  1. `ashrae-kfold-lightgbm-without-leak-1-08.ipynb` - This notebook is a fork from [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08) that uses a 3-fold lightGBM model without using the leaked dataset. This notebook ran for 37 minutes.
 
 ### Model ensembling
 
 The individual prediction files from the above three models are combined to generate the final submission file. We need to execute the following notebook to generate the final submission file.
 
-  1. `as-leakage-replace-new.ipynb` - This notebook calculates the weights for each model using the leaked dataset and stores the combined final submission file into `output/final_submission.csv`. This notebook runs for 5 minutes.
+  1. `as-leakage-replace-new.ipynb` - This notebook calculates the weights for each model using the leaked dataset and stores the combined final submission file into `output/final_submission.csv`. This notebook ran for 5 minutes.
 
 In summary, the entire solution would take about 23 hours to complete. It requires manual intervention to start and stop each IPython notebook as per the above steps.
 
