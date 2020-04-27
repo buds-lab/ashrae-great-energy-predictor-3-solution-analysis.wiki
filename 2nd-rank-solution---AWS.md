@@ -42,8 +42,32 @@ Python 3.6.6 :: Anaconda, Inc.
 (tensorflow_p36) ubuntu@ip-172-31-29-207:~$ pip --version
 pip 19.3.1 from /home/ubuntu/anaconda3/envs/tensorflow_p36/lib/python3.6/site-packages/pip (python 3.6)
 ```
+
+Next, let's also check GPU details using the `nvidia-smi` command.
+
+```
+(tensorflow_p36) ubuntu@ip-172-31-29-207:~$ nvidia-smi
+Mon Apr 25 16:24:09 2020
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 435.21       Driver Version: 435.21       CUDA Version: 10.1     |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Tesla T4            Off  | 00000000:00:1E.0 Off |                    0 |
+| N/A   65C    P0    30W /  70W |      0MiB / 15109MiB |      0%      Default |
++-------------------------------+----------------------+----------------------+
+
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID   Type   Process name                             Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+```
+
 #### 2. Set up a Jupyter Notebook Server
-As this solution has been developed using Jupyter Notebooks, we need to set up a Jupyter Notebook Server on this instance. The details can be found [here](https://docs.aws.amazon.com/dlami/latest/devguide/setup-jupyter.html). 
+As this solution has been developed using Jupyter Notebooks, we need to set up a Jupyter Notebook Server on this instance. The details can be found [here](https://docs.aws.amazon.com/dlami/latest/devguide/setup-jupyter.html).
 
 #### 3. Installation of Kaggle API
 The [Kaggle API](https://github.com/Kaggle/kaggle-api) is a python package that enables accessing competition datasets using a command-line interface. This is required for us to download the original competition dataset and the output files from third-party kernels. 
@@ -64,14 +88,14 @@ After the installation, we also need to set up the API credentials before using 
 ## Reproducing the solution
 
 The following are the steps to reproducing this solution:
- - Download the solution 
- - Set up the input datasets
+ - Download the solution and set up the input datasets
  - Model training and prediction
  - Ensembling  
 
 We explain these steps and the required commands in detail below. 
 
-### 1. Download the solution and input dataset
+#### 1. Download the solution and input datasets
+
 We clone the solutions from the GitHub repository using the `git` command.
 
 ```
@@ -121,4 +145,44 @@ total 0
 
 ```
 
+Next, we download the Kaggle competition dataset using the `kaggle` command and extract them into the `input/ashrae-energy-prediction` directory.
+
+```
+(tensorflow_p36) $ pwd
+/home/ubuntu/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-2/
+(tensorflow_p36) $ mkdir input/ashrae-energy-prediction
+(tensorflow_p36) $ cd input/ashrae-energy-prediction
+(tensorflow_p36) $ kaggle competitions download -c ashrae-energy-prediction
+(tensorflow_p36) $ unzip ashrae-energy-prediction.zip
+(tensorflow_p36) $ ls -l
+total 2937920
+-rw-rw-r-- 1 ubuntu ubuntu  397104766 Apr 21 18:58 ashrae-energy-prediction.zip
+-rw-rw-r-- 1 ubuntu ubuntu      45527 Oct 10  2019 building_metadata.csv
+-rw-rw-r-- 1 ubuntu ubuntu  447562511 Oct 10  2019 sample_submission.csv
+-rw-rw-r-- 1 ubuntu ubuntu     366922 Nov 26 08:27 site0-building4-orig.csv
+-rw-rw-r-- 1 ubuntu ubuntu 1462461085 Oct 10  2019 test.csv
+-rw-rw-r-- 1 ubuntu ubuntu  678616640 Oct 10  2019 train.csv
+-rw-rw-r-- 1 ubuntu ubuntu   14787908 Oct 10  2019 weather_test.csv
+-rw-rw-r-- 1 ubuntu ubuntu    7450075 Oct 10  2019 weather_train.csv
+(tensorflow_p36) $ cd ../../
+
+```
+
+Next, we download the leaked datasets using the `kaggle` command and extract them into the `input/leakdata` directory.
+
+```
+(tensorflow_p36) $ pwd
+/home/ubuntu/ashrae-great-energy-predictor-3-solution-analysis/solutions/rank-2/
+(tensorflow_p36) $ mkdir input/leakdata
+(tensorflow_p36) $ cd input/leakdata
+(tensorflow_p36) $ kaggle datasets download berserker408/ashare-leakdata
+(tensorflow_p36) $ unzip ashare-leakdata.zip
+(tensorflow_p36) $ ls -l
+total 1002284
+-rw-rw-r-- 1 ubuntu ubuntu 161934837 Apr 27 16:46 ashare-leakdata.zip
+-rw-rw-r-- 1 ubuntu ubuntu 794181625 Jan 13 04:19 leak.csv
+-rw-rw-r-- 1 ubuntu ubuntu  70219989 Jan 13 04:20 site4_leak_rrr_v1.csv
+(tensorflow_p36) $ cd ../../
+
+```
 
