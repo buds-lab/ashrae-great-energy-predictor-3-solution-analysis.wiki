@@ -66,7 +66,7 @@ Mon Apr 25 16:24:09 2020
 ```
 
 #### 2. Set up a Jupyter Notebook Server
-As this solution has been developed using Jupyter Notebooks, we need to set up a Jupyter Notebook Server on this instance. The details can be found [here](https://docs.aws.amazon.com/dlami/latest/devguide/setup-jupyter.html).
+As this solution was implemented using Jupyter Notebooks, we need to set up a Jupyter Notebook Server on our instance. The details can be found [here](https://docs.aws.amazon.com/dlami/latest/devguide/setup-jupyter.html).
 
 #### 3. Installation of Kaggle API
 The [Kaggle API](https://github.com/Kaggle/kaggle-api) is a python package that enables accessing competition datasets using a command-line interface. This is required for us to download the original competition dataset and the output files from third-party kernels. 
