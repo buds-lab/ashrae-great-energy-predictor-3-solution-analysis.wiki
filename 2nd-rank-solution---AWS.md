@@ -196,7 +196,7 @@ The workflow of these models, including data preprocessing, feature engineering,
 
    3. `cb.ipynb` - This notebook trains 3-fold Catboost models and creates the prediction file `cb_3wise.csv` within the `sub` directory. This notebook ran for X minutes.
 
-   4. Next, we need to execute the following four public notebooks.
+   4. Next, we need to execute the following four notebooks which are based on public Kaggle kernels.
       - `pubv1.ipynb` - This notebook trains 3-fold LightGBM models with a minimal number of features and creates the prediction file `submission_1.08_v1.csv` within the `sub` directory. This notebook ran for X minutes. 
 
       - `pubv2.ipynb` - This notebook trains LightGBM models and creates the prediction file `submission_1.08_v2` within the `sub` directory. This notebook also creates the `rows_to_drop.csv` within the `input/rows-do-drop/` directory. This notebook ran for X minutes. 
