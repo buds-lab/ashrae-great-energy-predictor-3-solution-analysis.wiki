@@ -13,7 +13,6 @@ The hardware specifications of the system are:
   - Cloud Computing Service: AWS EC2 
   - Instance Type: [g4dn.4xlarge (16 vCPUs, 64 GB RAM, and 120 GB disk)](https://aws.amazon.com/ec2/instance-types/g4/)
   - AMI: Deep Learning AMI (Ubuntu 18.04) Version 27.0 - ami-0a7789c77135a5f8a
-  - GPU: Tesla K80 
 
 The details on how to launch a Deep Learning AMI can be found [here](https://aws.amazon.com/getting-started/hands-on/get-started-dlami/). After launching, we connected to the instance using `PuTTY`. The details can be found [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html).
 
@@ -43,7 +42,7 @@ Python 3.6.6 :: Anaconda, Inc.
 pip 19.3.1 from /home/ubuntu/anaconda3/envs/tensorflow_p36/lib/python3.6/site-packages/pip (python 3.6)
 ```
 
-Next, let's also check GPU details using the `nvidia-smi` command.
+Next, let's also check the GPU details using the `nvidia-smi` command.
 
 ```
 (tensorflow_p36) ubuntu@ip-172-31-29-207:~$ nvidia-smi
