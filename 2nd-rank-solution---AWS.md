@@ -64,6 +64,7 @@ Mon Apr 25 16:24:09 2020
 |  No running processes found                                                 |
 +-----------------------------------------------------------------------------+
 ```
+We can see that this AWS EC2 instance has a `Tesla T4` GPU with 16 GB memory. 
 
 #### 2. Set up a Jupyter Notebook Server
 As this solution was implemented using Jupyter Notebooks, we need to set up a Jupyter Notebook Server on our instance. The details can be found [here](https://docs.aws.amazon.com/dlami/latest/devguide/setup-jupyter.html).
@@ -82,7 +83,7 @@ Let's make sure it works properly and verify the version.
 (tensorflow_p36) ubuntu@ip-172-31-29-207:~$ kaggle --version
 Kaggle API 1.5.6
 ```
-After the installation, we also need to set up the API credentials before using it. You need to have a Kaggle account and the details can be found [here](https://github.com/Kaggle/kaggle-api).
+After the installation, we need to set up the API credentials file `kaggle.json`. The details can be found [here](https://github.com/Kaggle/kaggle-api).
 
 ## Reproducing the solution
 
