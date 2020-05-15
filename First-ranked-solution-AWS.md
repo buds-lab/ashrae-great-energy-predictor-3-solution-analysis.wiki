@@ -203,7 +203,7 @@ In this step, data cleaning and feature engineering are done. We need to execute
    
    2. `python scripts/02_preprocess_data.py` - This script creates the cleaned train and test dataset for the CatBoost and LightGBM models within the `input/preprocesed` directory. This script ran for 34 minutes.
    
-   3. `python scripts/02_preprocess_nn_data.py` - This script creates the cleaned train and test dataset for the MLP models within the `input/preprocesed` directory. This script rans for 91 minutes.
+   3. `python scripts/02_preprocess_nn_data.py` - This script creates the cleaned train and test dataset for the MLP models within the `input/preprocesed` directory. This script ran for 91 minutes.
 
 
 #### 3. Model training
@@ -240,7 +240,7 @@ It creates `cleanup_model.pickle` within the `models` directory. This script ran
 
 ##### 3.1 CatBoost models   
 
-   Next, separate CatBoost models are trained on different subset of data, splitted by meter, primary use and site. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using normalized target variable and another one with normalized target variable. 
+   Next, separate CatBoost models are trained on a different subset of data, split by meter, primary use, and site. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using the normalized target variable and another one with the normalized target variable. 
    
    We need to execute the below commands one-by-one from the `rank-1` directory.    
    
@@ -252,13 +252,13 @@ It creates `cleanup_model.pickle` within the `models` directory. This script ran
    
    7. `python scripts/03_train_cb_primary_use.py` - This script trains 72 models (6 primary use x 12-folds) on different training subsets with using normalized target variable. It creates 72 individual model files within the `models/cb-split_primary_use/no_normalization/` directory. This script ran for 17 hours and 44 minutes. 
    
-   8. `python scripts/03_train_cb_site.py --normalize_target` - This script trains 192 models (16 sites x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/cb-split_site/target_normalization/` directory. This script ran for X minutes. 
+   8. `python scripts/03_train_cb_site.py --normalize_target` - This script trains 192 models (16 sites x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/cb-split_site/target_normalization/` directory. This script ran for 12 hours and 33 minutes. 
    
-   9. `python scripts/03_train_cb_site.py` - This script trains 192 models (16 sites x 12-folds) on different training subsets. It creates 192 individual model files within the `models/cb-split_site/no_normalization/` directory. This script ran for X minutes. 
+   9. `python scripts/03_train_cb_site.py` - This script trains 192 models (16 sites x 12-folds) on different training subsets. It creates 192 individual model files within the `models/cb-split_site/no_normalization/` directory. This script ran for 12 hours and 42 minutes. 
    
 ##### 3.2 LightGBM models 
 
-   Next, separate LightGBM models are trained on different subset of data, splitted by meter, primary use and site. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using normalized target variable and another one with normalized target variable. 
+   Next, separate LightGBM models are trained on a different subset of data, split by meter, primary use, and site. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using the normalized target variable and another one with the normalized target variable. 
    
    10. `python scripts/03_train_lgb_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/lgb-split_meter/target_normalization/` directory. This script ran for 82 minutes. 
    
@@ -274,7 +274,7 @@ It creates `cleanup_model.pickle` within the `models` directory. This script ran
    
 ##### 3.3 Multilayer Perceptron (MLP) models 
 
-   Next, separate MLP models are trained on different subset of data splitted by meter type. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using normalized target variable and another one with normalized target variable. 
+   Next, separate MLP models are trained on a different subset of data split by meter type. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using the normalized target variable and another one with the normalized target variable. 
    
    16. `python scripts/03_train_mlp_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/mlp-split_meter/target_normalization/` directory. This script ran for 6 hours and 19 minutes. 
    
