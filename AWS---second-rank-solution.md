@@ -1,4 +1,4 @@
-The 2nd ranked solution achieved a score of 0.937 (rank 12) in the public leaderboard and 1.232 in the private leaderboard. The technical detail of this solution has been summarized by the competitor in this Kaggle post. We describe here the code structure and step-by-step instructions on how to reproduce this solution from scratch.
+The second rank solution scored 1.232 on the private leaderboard and 0.937 (rank 12) on the public leaderboard. The technical detail of this solution can be found in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/123481). We describe here the code structure and step-by-step instructions on how to reproduce this solution from scratch.
 
 ## Directory structure
  - `code` - all IPython notebooks
