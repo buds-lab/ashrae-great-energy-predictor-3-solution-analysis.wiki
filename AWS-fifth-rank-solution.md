@@ -1,6 +1,4 @@
-# Reproducing 5th ranked solution
-
-The 5th ranked solution achieved a score of 0.940 (rank 23) in the public leaderboard and 1.237 in the private leaderboard. The technical detail of this solution has been summarized by the competitor in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086). We describe here the code structure and step-by-step instructions on how to reproduce this solution from scratch. 
+The fifth rank solution scored 1.237 on the private leaderboard and 0.940 (rank 23) on the public leaderboard. The technical detail of this solution can be found in [this Kaggle post](https://www.kaggle.com/c/ashrae-energy-prediction/discussion/127086). We describe here the code structure and step-by-step instructions on how to reproduce this solution from scratch.
 
 ## Directory structure
 This solution consists of the following list of directories and files. 
