@@ -22,15 +22,13 @@ The first ranked solution scored 1.231 on the private leaderboard and 0.938 (ran
  - `train.sh ` - shell script to invoke all model training scripts
  
  
- 
-
 ## System configuration and setup
 The following are the hardware and software specifications of the system on which this solution was reproduced.
 
 ### Hardware 
 The hardware specifications of the system are:
   - Cloud Computing Service: AWS EC2 
-  - Instance Type: [g4dn.4xlarge (16 vCPUs, 64 GB RAM, and 120 GB disk)](https://aws.amazon.com/ec2/instance-types/g4/)
+  - Instance Type: [g4dn.4xlarge (16 vCPUs, 64 GB RAM, and 600 GB disk)](https://aws.amazon.com/ec2/instance-types/g4/)
   - AMI: Deep Learning AMI (Ubuntu 18.04) Version 27.0 - ami-0a7789c77135a5f8a
 
 The details on how to launch a Deep Learning AMI can be found [here](https://aws.amazon.com/getting-started/hands-on/get-started-dlami/). After launching, we connected to the instance using `PuTTY`. The details can be found [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html).
@@ -201,11 +199,11 @@ Finally, we need to add the local `ashrae` library path to `PYTHONPATH` environm
 
 In this step, data cleaning and feature engineering are done. We need to execute the below three scripts.
 
-   1. `python prepare_data.py` - This script creates feather format data and preprocesed data into the `processed` directory. These files are used by the `meter_split_model`, `kfold_model`, and `cleanup_model`.
+   1. `python prepare_data.py` - This script creates feather format files and pre-processed data into the `processed` directory. These files are used by the `meter_split_model`, `kfold_model`, and `cleanup_model`. This script ran for 9 minutes.
    
-   2. `python scripts/02_preprocess_data.py` - This script creates the cleaned train and test dataset for the CatBoost and LightGBM models within the `input/preprocesed` directory. 
+   2. `python scripts/02_preprocess_data.py` - This script creates the cleaned train and test dataset for the CatBoost and LightGBM models within the `input/preprocesed` directory. This script ran for 34 minutes.
    
-   3. `python scripts/02_preprocess_nn_data.py` - This script creates the cleaned train and test dataset for the MLP models within the `input/preprocesed` directory. 
+   3. `python scripts/02_preprocess_nn_data.py` - This script creates the cleaned train and test dataset for the MLP models within the `input/preprocesed` directory. This script rans for 91 minutes.
 
 
 #### 3. Model training
@@ -213,7 +211,7 @@ In this step, data cleaning and feature engineering are done. We need to execute
 This solution consists of 17 models. There are separate python script used to train these models.
 
    1. `meter_split_model` - This model is based on [this public kernel](https://www.kaggle.com/corochann/ashrae-training-lgbm-by-meter-type). It trains four LightGBM models, one each per meter, 
-and creates `meter_split_model.pickle` within the `models` directory. It rans for X minutes.
+and creates `meter_split_model.pickle` within the `models` directory. It ran for 8 minutes.
 
    ```
    (tensorflow_p36) $ pwd
@@ -223,7 +221,7 @@ and creates `meter_split_model.pickle` within the `models` directory. It rans fo
    (tensorflow_p36) $ cd ..
    ``` 
    
-   2. `kfold_model` - This is a 3-fold LightGBM model using the entire training set. It creates `kfold_model.pickle` within the `models` directory.  This script ran for X minutes.
+   2. `kfold_model` - This is a 3-fold LightGBM model using the entire training set. It creates `kfold_model.pickle` within the `models` directory.  This script ran for 8 minutes.
    ```
    (tensorflow_p36) $ cd kfold_model
    (tensorflow_p36) $ python train.py
@@ -231,7 +229,7 @@ and creates `meter_split_model.pickle` within the `models` directory. It rans fo
    ```
 
    3. `cleanup_model` - This is also a LightGBM model trained on cleaned training set with different categorical features. 
-It creates `cleanup_model.pickle` within the `models` directory. This script ran for X minutes.
+It creates `cleanup_model.pickle` within the `models` directory. This script ran for 8 minutes.
 
    ```
    (tensorflow_p36) $ cd cleanup_model
@@ -246,13 +244,13 @@ It creates `cleanup_model.pickle` within the `models` directory. This script ran
    
    We need to execute the below commands one-by-one from the `rank-1` directory.    
    
-   4. `python scripts/03_train_cb_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/cb-split_meter/target_normalization/` directory. This script ran for X minutes. 
+   4. `python scripts/03_train_cb_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/cb-split_meter/target_normalization/` directory. This script ran for 18 hours and 53 minutes. 
    
-   5. `python scripts/03_train_cb_meter.py` - This script trains 48 models (4 meters x 12-folds) on different training subsets. It creates 48 individual model files within the `models/cb-split_meter/no_normalization/` directory. This script ran for X minutes. 
+   5. `python scripts/03_train_cb_meter.py` - This script trains 48 models (4 meters x 12-folds) on different training subsets. It creates 48 individual model files within the `models/cb-split_meter/no_normalization/` directory. This script ran for 20 hours and 15 minutes. 
    
-   6. `python scripts/03_train_cb_primary_use.py --normalize_target` - This script trains 72 models (6 primary use x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/cb-split_primary_use/target_normalization/` directory. This script ran for X minutes. 
+   6. `python scripts/03_train_cb_primary_use.py --normalize_target` - This script trains 72 models (6 primary use x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/cb-split_primary_use/target_normalization/` directory. This script ran for 17 hours and 29 minutes. 
    
-   7. `python scripts/03_train_cb_primary_use.py` - This script trains 72 models (6 primary use x 12-folds) on different training subsets with using normalized target variable. It creates 72 individual model files within the `models/cb-split_primary_use/no_normalization/` directory. This script ran for X minutes. 
+   7. `python scripts/03_train_cb_primary_use.py` - This script trains 72 models (6 primary use x 12-folds) on different training subsets with using normalized target variable. It creates 72 individual model files within the `models/cb-split_primary_use/no_normalization/` directory. This script ran for 17 hours and 44 minutes. 
    
    8. `python scripts/03_train_cb_site.py --normalize_target` - This script trains 192 models (16 sites x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/cb-split_site/target_normalization/` directory. This script ran for X minutes. 
    
@@ -262,33 +260,32 @@ It creates `cleanup_model.pickle` within the `models` directory. This script ran
 
    Next, separate LightGBM models are trained on different subset of data, splitted by meter, primary use and site. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using normalized target variable and another one with normalized target variable. 
    
-   10. `python scripts/03_train_lgb_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/lgb-split_meter/target_normalization/` directory. This script ran for X minutes. 
+   10. `python scripts/03_train_lgb_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/lgb-split_meter/target_normalization/` directory. This script ran for 82 minutes. 
    
-   11. `python scripts/03_train_lgb_meter.py` - This script trains 48 models (4 meters x 12-folds) on different training subsets. It creates 48 individual model files within the `models/lgb-split_meter/no_normalization/` directory. This script ran for X minutes. 
+   11. `python scripts/03_train_lgb_meter.py` - This script trains 48 models (4 meters x 12-folds) on different training subsets. It creates 48 individual model files within the `models/lgb-split_meter/no_normalization/` directory. This script ran for 117 minutes. 
    
-   12. `python scripts/03_train_lgb_primary_use.py --normalize_target` - This script trains 72 models (6 primary use x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/lgb-split_primary_use/target_normalization/` directory. This script ran for X minutes. 
+   12. `python scripts/03_train_lgb_primary_use.py --normalize_target` - This script trains 72 models (6 primary use x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/lgb-split_primary_use/target_normalization/` directory. This script ran for 129 minutes. 
    
-   13. `python scripts/03_train_lgb_primary_use.py` - This script trains 72 models (6 primary use x 12-folds) on different training subsets. It creates 72 individual model files within the `models/lgb-split_primary_use/no_normalization/` directory. This script ran for X minutes. 
+   13. `python scripts/03_train_lgb_primary_use.py` - This script trains 72 models (6 primary use x 12-folds) on different training subsets. It creates 72 individual model files within the `models/lgb-split_primary_use/no_normalization/` directory. This script ran for 95 minutes. 
    
-   14. `python scripts/03_train_lgb_site.py --normalize_target` - This script trains 192 models (16 sites x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/lgb-split_site/target_normalization/` directory. This script ran for X minutes. 
+   14. `python scripts/03_train_lgb_site.py --normalize_target` - This script trains 192 models (16 sites x 12-folds) on different training subsets using normalized target variable. It creates 72 individual model files within the `models/lgb-split_site/target_normalization/` directory. This script ran for 125 minutes. 
    
-   15. `python scripts/03_train_lgb_site.py` - This script trains 192 models (16 sites x 12-folds) on different training subsets. It creates 192 individual model files within the `models/lgb-split_site/no_normalization/` directory. This script ran for X minutes. 
+   15. `python scripts/03_train_lgb_site.py` - This script trains 192 models (16 sites x 12-folds) on different training subsets. It creates 192 individual model files within the `models/lgb-split_site/no_normalization/` directory. This script ran for 153 minutes. 
    
 ##### 3.3 Multilayer Perceptron (MLP) models 
 
    Next, separate MLP models are trained on different subset of data splitted by meter type. A 12-fold cross-validation method was used (9 consecutive months as training and the remaining 3 months as validation sets). Further two separate models are trained: one without using normalized target variable and another one with normalized target variable. 
    
-   16. `python scripts/03_train_mlp_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/mlp-split_meter/target_normalization/` directory. This script ran for X minutes. 
+   16. `python scripts/03_train_mlp_meter.py --normalize_target` - This script trains 48 models (4 meters x 12-folds) on different training subsets using normalized target variable. It creates 48 individual model files within the `models/mlp-split_meter/target_normalization/` directory. This script ran for 6 hours and 19 minutes. 
    
-   17. `python scripts/03_train_mlp_meter.py` - This script trains 48 models (4 meters x 12-folds) on different training subsets. It creates 48 individual model files within the `models/mlp-split_meter/no_normalization/` directory. This script ran for X minutes. 
-   
+   17. `python scripts/03_train_mlp_meter.py` - This script trains 48 models (4 meters x 12-folds) on different training subsets. It creates 48 individual model files within the `models/mlp-split_meter/no_normalization/` directory. This script ran for 6 hours and 8 minutes.    
    
 Alternatively, we can run `train.sh` that invokes all model training scripts one-by-one. 
    
 #### 4. Model prediction
 Next, we need to execute the following scripts to make predictions using the trained models.
 
-   1. `meter_split_model` - This script makes predictions using the `meter_split_model and creates `submission_meter.csv` and `submission_replaced_meter.csv` within the `output` directory. This script ran for x minutes. 
+   1. `meter_split_model` - This script makes predictions using the `meter_split_model` and creates `submission_meter.csv` and `submission_replaced_meter.csv` within the `output` directory. This script ran for 10 minutes. 
 
    ```
    (tensorflow_p36) $ pwd
@@ -298,7 +295,7 @@ Next, we need to execute the following scripts to make predictions using the tra
    (tensorflow_p36) $ cd ..
    ```
       
-   2. `kfold_model` - This script makes predictions using the kfold_model and creates `submission_kfold.csv` and `submission_replaced_kfold.csv` within the `output` directory. This script ran for x minutes. 
+   2. `kfold_model` - This script makes predictions using the kfold_model and creates `submission_kfold.csv` and `submission_replaced_kfold.csv` within the `output` directory. This script ran for 16 minutes. 
 
    ```
    (tensorflow_p36) $ cd kfold_model
@@ -306,7 +303,7 @@ Next, we need to execute the following scripts to make predictions using the tra
    (tensorflow_p36) $ cd ..
    ```
 
-   3. `cleanup_model` - This makes predictions using the kfold_model and creates `submission_cleanup.csv` and `submission_replaced_cleanup.csv` within the `output` directory. This script ran for x minutes. 
+   3. `cleanup_model` - This makes predictions using the kfold_model and creates `submission_cleanup.csv` and `submission_replaced_cleanup.csv` within the `output` directory. This script ran for 8 minutes. 
 
    ```
    (tensorflow_p36) $ cd cleanup_model
@@ -318,39 +315,39 @@ Next, we need to execute the following scripts to make predictions using the tra
 
    Next, we execute the below commands to make predictions using the previously trained CatBoost models. 
    
-   4. `python scripts/04_predict_cb_meter.py --normalize_target` - This script creates `cb-split_meter-target_normalization.npy` within the `output` directory. It ran for x minutes.   
-   5. `python scripts/04_predict_cb_meter.py` - This script creates `cb-split_meter-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   4. `python scripts/04_predict_cb_meter.py --normalize_target` - This script creates `cb-split_meter-target_normalization.npy` within the `output` directory. It ran for 49 minutes.   
+   5. `python scripts/04_predict_cb_meter.py` - This script creates `cb-split_meter-no_normalization.npy` within the `output` directory. It ran for 48 minutes.
 
-   6. `python scripts/04_predict_cb_primary_use.py --normalize_target` - This script creates `cb-split_primary_use-target_normalization.npy` within the `output` directory. It ran for x minutes.
+   6. `python scripts/04_predict_cb_primary_use.py --normalize_target` - This script creates `cb-split_primary_use-target_normalization.npy` within the `output` directory. It ran for 49 minutes.
    
-   7. `python scripts/04_predict_cb_primary_use.py` - This script creates `cb-split_primary_use-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   7. `python scripts/04_predict_cb_primary_use.py` - This script creates `cb-split_primary_use-no_normalization.npy` within the `output` directory. It ran for 49 minutes.
 
-   8. `python scripts/04_predict_cb_site.py --normalize_target` - This script creates `cb-split_site-target_normalization.npy` within the `output` directory. It ran for x minutes.
+   8. `python scripts/04_predict_cb_site.py --normalize_target` - This script creates `cb-split_site-target_normalization.npy` within the `output` directory. It ran for 33 minutes.
    
-   9. `python scripts/04_predict_cb_site.py` - This script creates `cb-split_site-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   9. `python scripts/04_predict_cb_site.py` - This script creates `cb-split_site-no_normalization.npy` within the `output` directory. It ran for 31 minutes.
 
    
 ##### 4.2 LightGBM models 
 
    Next, we execute the below commands to make predictions using the previously trained LightGBM models. 
    
-   10. `python scripts/04_predict_lgb_meter.py --normalize_target` - This script creates `lgb-split_meter-target_normalization.npy` within the `output` directory. It ran for x minutes.   
+   10. `python scripts/04_predict_lgb_meter.py --normalize_target` - This script creates `lgb-split_meter-target_normalization.npy` within the `output` directory. It ran for 45 minutes.   
    
-   11. `python scripts/04_predict_lgb_meter.py` - This script creates `lgb-split_meter-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   11. `python scripts/04_predict_lgb_meter.py` - This script creates `lgb-split_meter-no_normalization.npy` within the `output` directory. It ran for 45 minutes.
 
-   12. `python scripts/04_predict_lgb_primary_use.py --normalize_target` - This script creates `lgb-split_primary_use-target_normalization.npy` within the `output` directory. It ran for x minutes.
+   12. `python scripts/04_predict_lgb_primary_use.py --normalize_target` - This script creates `lgb-split_primary_use-target_normalization.npy` within the `output` directory. It ran for 67 minutes.
    
-   13. `python scripts/04_predict_lgb_primary_use.py` - This script creates `lgb-split_primary_use-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   13. `python scripts/04_predict_lgb_primary_use.py` - This script creates `lgb-split_primary_use-no_normalization.npy` within the `output` directory. It ran for 71 minutes.
 
-   14. `python scripts/04_predict_lgb_site.py --normalize_target` - This script creates `lgb-split_site-target_normalization.npy` within the `output` directory. It ran for x minutes.
+   14. `python scripts/04_predict_lgb_site.py --normalize_target` - This script creates `lgb-split_site-target_normalization.npy` within the `output` directory. It ran for 40 minutes.
    
-   15. `python scripts/04_predict_lgb_site.py` - This script creates `lgb-split_site-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   15. `python scripts/04_predict_lgb_site.py` - This script creates `lgb-split_site-no_normalization.npy` within the `output` directory. It ran for 41 minutes.
    
 ##### 4.3 Multilayer Perceptron (MLP) models 
    Next, we execute the below commands to make predictions using the previously trained MLP models. 
    
-   16. `python scripts/04_predict_mlp_meter.py --normalize_target` - This script creates `mlp-split_meter-target_normalization.npy` within the `output` directory. It ran for x minutes.   
-   17. `python scripts/04_predict_mlp_meter.py` - This script creates `mlp-split_meter-no_normalization.npy` within the `output` directory. It ran for x minutes.
+   16. `python scripts/04_predict_mlp_meter.py --normalize_target` - This script creates `mlp-split_meter-target_normalization.npy` within the `output` directory. It ran for 53 minutes.   
+   17. `python scripts/04_predict_mlp_meter.py` - This script creates `mlp-split_meter-no_normalization.npy` within the `output` directory. It ran for 53 minutes.
    
 Alternatively, we can run `predict.sh` that invokes all model prediction scripts one-by-one.    
 
