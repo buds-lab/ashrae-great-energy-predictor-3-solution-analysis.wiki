@@ -211,7 +211,7 @@ In this step, data cleaning and feature engineering are done. We need to execute
 This solution consists of 17 models. There are separate python script used to train these models.
 
    1. `meter_split_model` - This model is based on [this public kernel](https://www.kaggle.com/corochann/ashrae-training-lgbm-by-meter-type). It trains four LightGBM models, one each per meter, 
-and creates `meter_split_model.pickle` within the `models` directory. It ran for 10 minutes.
+and creates `meter_split_model.pickle` within the `models` directory. It ran for 7 minutes.
 
    ```
    (tensorflow_p36) $ pwd
@@ -221,7 +221,7 @@ and creates `meter_split_model.pickle` within the `models` directory. It ran for
    (tensorflow_p36) $ cd ..
    ``` 
    
-   2. `kfold_model` - This is a 3-fold LightGBM model using the entire training set. It creates `kfold_model.pickle` within the `models` directory.  This script ran for 16 minutes.
+   2. `kfold_model` - This is a 3-fold LightGBM model using the entire training set. It creates `kfold_model.pickle` within the `models` directory.  This script ran for 8 minutes.
    ```
    (tensorflow_p36) $ cd kfold_model
    (tensorflow_p36) $ python train.py
@@ -229,7 +229,7 @@ and creates `meter_split_model.pickle` within the `models` directory. It ran for
    ```
 
    3. `cleanup_model` - This is also a LightGBM model trained on cleaned training set with different categorical features. 
-It creates `cleanup_model.pickle` within the `models` directory. This script ran for 8 minutes.
+It creates `cleanup_model.pickle` within the `models` directory. This script ran for 4 minutes.
 
    ```
    (tensorflow_p36) $ cd cleanup_model
