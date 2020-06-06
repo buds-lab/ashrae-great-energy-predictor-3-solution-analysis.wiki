@@ -190,47 +190,47 @@ total 1002284
 This solution consists of 8 models including 4 third-party models. They can be found within the `code` directory. 
 The workflow of these models, including data preprocessing, feature engineering, model training and prediction, is there within the IPython notebook itself. We open and execute them one-by-by to get their individual prediction files.
 
-   1. `lgb.ipynb` - This notebook performs data preprocessing and feature engineering and creates the train and test datasets, `train.pkl` and `test.pkl`, within the `code` directory. These files are used by other notebooks. Next, this notebook trains 3-fold LightGBM models, makes predictions, and creates the submission file `lgb_3wise.csv` within the `sub` directory. This notebook ran for X minutes.
+   1. `lgb.ipynb` - This notebook performs data preprocessing and feature engineering and creates the train and test datasets, `train.pkl` and `test.pkl`, within the `code` directory. These files are used by other notebooks. Next, this notebook trains 3-fold LightGBM models, makes predictions, and creates the submission file `lgb_3wise.csv` within the `sub` directory. This notebook ran for 104 minutes.
 
-   2. `xgb.ipynb` - This notebook trains 3-fold XGBoost models and creates the prediction file `xgb_3wise.csv` within the `sub` directory. This notebook ran for X minutes.
+   2. `xgb.ipynb` - This notebook trains 3-fold XGBoost models and creates the prediction file `xgb_3wise.csv` within the `sub` directory. This notebook ran for 19 hours and 17 minutes.
 
-   3. `cb.ipynb` - This notebook trains 3-fold Catboost models and creates the prediction file `cb_3wise.csv` within the `sub` directory. This notebook ran for X minutes.
+   3. `cb.ipynb` - This notebook trains 3-fold Catboost models and creates the prediction file `cb_3wise.csv` within the `sub` directory. This notebook ran for 8 hours and 41 minutes.
 
    4. Next, we need to execute the following four notebooks which are based on public Kaggle kernels.
-      - `pubv1.ipynb` - This notebook trains 3-fold LightGBM models using minimal number of features and creates the prediction file `submission_1.08_v1.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `pubv1.ipynb` - This notebook trains 3-fold LightGBM models using minimal number of features and creates the prediction file `submission_1.08_v1.csv` within the `sub` directory. This notebook ran for 16 minutes. 
 
-      - `pubv2.ipynb` - This notebook trains LightGBM models and creates the prediction file `submission_1.08_v2` within the `sub` directory. This notebook also creates the `rows_to_drop.csv` within the `input/rows-do-drop/` directory. This notebook ran for X minutes. 
+      - `pubv2.ipynb` - This notebook trains LightGBM models and creates the prediction file `submission_1.08_v2` within the `sub` directory. This notebook also creates the `rows_to_drop.csv` within the `input/rows-do-drop/` directory. This notebook ran for 7 minutes. 
 
-      - `pubv3.ipynb` - This notebook also trains 3-fold LightGBM models and creates the prediction file `submission_1.08_v3` within the `sub` directory. This notebook ran for X minutes. 
+      - `pubv3.ipynb` - This notebook also trains 3-fold LightGBM models and creates the prediction file `submission_1.08_v3` within the `sub` directory. This notebook ran for 44 minutes. 
 
-      - `pubv4.ipynb` - This notebook trains 2-fold LightGBM models using a minimal number of features and creates the prediction file `submission_1.10_v1` within the `sub` directory. This notebook ran for X minutes. 
+      - `pubv4.ipynb` - This notebook trains 2-fold LightGBM models using a minimal number of features and creates the prediction file `submission_1.10_v1` within the `sub` directory. This notebook ran for 16 minutes. 
 
    4. Next, we need to execute the following notebooks that train Feed-Forward Neural Network (FFNN) models and make predictions for specific sites for meter id 0 only. 
-      - `ffnn-site-3.ipynb` - This notebook trains 4-fold FFNN models for site #3 and creates the prediction file `ffnn_pred_site_3.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-3.ipynb` - This notebook trains 4-fold FFNN models for site #3 and creates the prediction file `ffnn_pred_site_3.csv` within the `sub` directory. This notebook ran for 37 minutes. 
 
-      - `ffnn-site-5.ipynb` - This notebook trains 4-fold FFNN models for site #5 and creates the prediction file `ffnn_pred_site_5.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-5.ipynb` - This notebook trains 4-fold FFNN models for site #5 and creates the prediction file `ffnn_pred_site_5.csv` within the `sub` directory. This notebook ran for 17 minutes. 
 
-      - `ffnn-site-6.ipynb` - This notebook trains 4-fold FFNN models for site #6 and creates the prediction file `ffnn_pred_site_6.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-6.ipynb` - This notebook trains 4-fold FFNN models for site #6 and creates the prediction file `ffnn_pred_site_6.csv` within the `sub` directory. This notebook ran for 8 minutes. 
 
-      - `ffnn-site-7.ipynb` - This notebook trains 4-fold FFNN models for site #7 and creates the prediction file `ffnn_pred_site_7.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-7.ipynb` - This notebook trains 4-fold FFNN models for site #7 and creates the prediction file `ffnn_pred_site_7.csv` within the `sub` directory. This notebook ran for 6 minutes. 
 
-      - `ffnn-site-8.ipynb` - This notebook trains 4-fold FFNN models for site #8 and creates the prediction file `ffnn_pred_site_8.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-8.ipynb` - This notebook trains 4-fold FFNN models for site #8 and creates the prediction file `ffnn_pred_site_8.csv` within the `sub` directory. This notebook ran for 14 minutes. 
 
-      - `ffnn-site-9.ipynb` - This notebook trains 4-fold FFNN models for site #9 and creates the prediction file `ffnn_pred_site_9.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-9.ipynb` - This notebook trains 4-fold FFNN models for site #9 and creates the prediction file `ffnn_pred_site_9.csv` within the `sub` directory. This notebook ran for 27 minutes. 
 
-      - `ffnn-site-10.ipynb` - This notebook trains 4-fold FFNN models for site #10 and creates the prediction file `ffnn_pred_site_10.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-10.ipynb` - This notebook trains 4-fold FFNN models for site #10 and creates the prediction file `ffnn_pred_site_10.csv` within the `sub` directory. This notebook ran for 7 minutes. 
 
-      - `ffnn-site-11.ipynb` - This notebook trains 4-fold FFNN models for site #11 and creates the prediction file `ffnn_pred_site_11.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-11.ipynb` - This notebook trains 4-fold FFNN models for site #11 and creates the prediction file `ffnn_pred_site_11.csv` within the `sub` directory. This notebook ran for 3 minutes. 
 
-      - `ffnn-site-12.ipynb` - This notebook trains 4-fold FFNN models for site #12 and creates the prediction file `ffnn_pred_site_12.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-12.ipynb` - This notebook trains 4-fold FFNN models for site #12 and creates the prediction file `ffnn_pred_site_12.csv` within the `sub` directory. This notebook ran for 8 minutes. 
 
-      - `ffnn-site-13.ipynb` - This notebook trains 4-fold FFNN models for site #13 and creates the prediction file `ffnn_pred_site_13.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-site-13.ipynb` - This notebook trains 4-fold FFNN models for site #13 and creates the prediction file `ffnn_pred_site_13.csv` within the `sub` directory. This notebook ran for 17 minutes. 
 
-      - `ffnn-sites-all.ipynb` - This notebook combines the predictions from the above notebooks and creates the combined prediction file `ffnn.csv` within the `sub` directory. This notebook ran for X minutes. 
+      - `ffnn-sites-all.ipynb` - This notebook combines the predictions from the above notebooks and creates the combined prediction file `ffnn.csv` within the `sub` directory. This notebook ran for 1 minute. 
 
 #### 3. Model ensembling
 The final model ensembling step determines the weights for the above eight individual prediction files and combines them into a single final submission file. 
 
-   1. `ensemble.ipynb` - This notebook creates the final submission file `final.csv` within the `sub` directory. This notebook ran for X minutes.
+   1. `ensemble.ipynb` - This notebook creates the final submission file `final.csv` within the `sub` directory. This notebook ran for 7 minutes.
 
 
