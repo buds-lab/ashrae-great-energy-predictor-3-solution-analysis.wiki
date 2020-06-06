@@ -4,7 +4,7 @@ This third rank solution scored 1.234 on the private leaderboard and 0.946 (rank
 ## Directory structure
  - `Catboost on GPU` - Catboost model code
  - `Keras_NN_weights` - Keras model files
- - `.ipynb` - 9 IPython notebooks
+ - `*.ipynb` - 9 IPython notebooks
 
 ## System configuration and setup
 The following are the hardware and software specifications of the system on which this solution was reproduced.
@@ -144,7 +144,7 @@ Next, we download the Kaggle competition dataset using the `kaggle` command and 
 ```
 
 Next, we download the leaked datasets using the `kaggle` command and save them into the `./leaked` directory.
-There are leaked datasets from the following five sites:
+There are leaked datasets from the following five sites: 
   - [site 0]{https://www.kaggle.com/yamsam/new-ucf-starter-kernel}
   - [site 1]{https://www.kaggle.com/mpware/ucl-data-leakage-episode-2}
   - [site 2]{https://www.kaggle.com/pdnartreb/asu-buildings-energy-consumption}
@@ -190,7 +190,7 @@ Next, we open and execute the below two notebooks that performs data cleaning an
 
 This solution consists of 4 models: LightGBM, Dense NN, CNN, and CatBoost. 
 
-## The workflow of these models, including data preprocessing, feature engineering, model training and prediction, is there within the IPython notebook itself. We open and execute them one-by-by to get their individual prediction files.
+The workflow of these models, including data preprocessing, feature engineering, model training and prediction, is there within the IPython notebook itself. We open and execute them one-by-by to get their individual prediction files.
 
    1. `level1--submission_multimeter003--lightgbm.ipynb` - This notebook is based on [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08). It trains 3-fold LightGBM models, one per meter type, and creates the model prediction file `submission_multimeter003.csv.gz`. This notebook ran for 2 hours and 36 minutes.
   
