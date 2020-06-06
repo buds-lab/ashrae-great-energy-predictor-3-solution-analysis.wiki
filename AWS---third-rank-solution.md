@@ -192,7 +192,7 @@ This solution consists of 4 models: LightGBM, Dense NN, CNN, and CatBoost.
 
 The workflow of these models, including data preprocessing, feature engineering, model training and prediction, is there within the IPython notebook itself. We open and execute them one-by-by to get their individual prediction files.
 
-   1. `level1--submission_multimeter003--lightgbm.ipynb` - This notebook is based on [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08). It trains 3-fold LightGBM models, one per meter type, and creates the model prediction file `submission_multimeter003.csv.gz`. This notebook ran for 2 hours and 36 minutes.
+   1. `level1--submission_multimeter003--lightgbm.ipynb` - This notebook is based on [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08). It trains 3-fold LightGBM models, one per meter type, and creates the model prediction file `submission_multimeter003.csv.gz`. This notebook ran for 36 minutes.
   
    2. `level1--submission_multimeter004_nobuild--lightgbm.ipynb` - This notebook is also based on [this public kernel](https://www.kaggle.com/aitude/ashrae-kfold-lightgbm-without-leak-1-08). It trains 3-fold LightGBM models, one each meter type, using minimal number of features, and creates the model prediction file `submission_multimeter004_nobuild.csv.gz`. This notebook ran for 48 minutes.
 
