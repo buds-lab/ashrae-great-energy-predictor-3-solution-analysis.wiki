@@ -355,4 +355,4 @@ Alternatively, we can run `predict.sh` that invokes all model prediction scripts
 #### 5. Model ensembling
 The final model ensembling step determines the weights for the individual prediction files and combines them into a final submission file. 
 
-   1. `python scripts/05_blend_predictions.py` - This scripts ensembles the predictions from all models and creates the final submission file `final_submission.csv` within the `output` directory. It ran for 36 minutes. 
+   1. `python scripts/05_blend_predictions.py` - This scripts ensembles the predictions from all models and creates the final submission file `final_submission.csv` within the `output` directory. It ran for 36 minutes. There is another script `scripts/05_optimize_blend_predictions.py` that finds model weights programmatically.
